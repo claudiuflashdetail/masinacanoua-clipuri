@@ -1,0 +1,43 @@
+# Mașina ca Nouă — playbook de producție (pentru taskurile programate)
+
+Cont: **Mașina ca Nouă / @masinacanoua** (TikTok, Instagram Reels, Facebook Reels, YouTube Shorts). Fără reclame, fără brand Flash Detail.
+Proprietar: Claudiu. Comunicare cu el: **în română**, scurt, fără explicații nesolicitate.
+
+## Reguli care nu se încalcă
+1. **Nu publicăm nimic fără aprobarea lui Claudiu.** Producția pune clipurile în coadă; publicarea se face doar după „da” explicit.
+2. **Nu publicăm nimic despre care știm că e greșit.** Fiecare script e verificat factual (căutare web) înainte de voce. Dacă un fapt e incert, se scoate sau se formulează prudent.
+3. **Nu comprimăm niciodată.** Randare crf 18, fără re-encodare ulterioară, fără „variante mai mici”.
+4. **Safe zone:** totul important (etichete, text, subiectul principal) în cutia x 60–930, y 220–1440 (ecran 1080×1920). Fundalurile acoperă tot cadrul (SL/SR/ST/SB). `clip.py render` rulează auditul: trebuie **0 violations**.
+5. Când Claudiu scrie „stop”, te oprești imediat.
+
+## Unde sunt lucrurile
+- Ideile: Google Sheet `10tVf9cFfN5ZqiM8JZlbo4GNo9T3R5QLuDKInC3YpLvU`, tab **Idei** (Nr | Hook | Serie | Zonă | Sezon | Sursă | Status | Data postării | Vizualizări 48h | Share-uri | Note). Status: `Idee` → `În lucru` → `Gata – așteaptă aprobare` → `Aprobat` → `Programat` → `Postat`. Prioritate: Sursă = `Comentariu` întâi, apoi sezonul curent, apoi restul.
+- Motorul: `engine/` (base.js, common2.js, common3.js, scenes/cNN.js, tools/clip.py). Clipurile gata: `clipuri/pending/NN_slug.mp4` (după publicare se șterg din repo).
+- Metricool: brand `8470999`, timezone `Europe/Bucharest`. Media = URL raw GitHub (`https://raw.githubusercontent.com/claudiuflashdetail/masinacanoua-clipuri/main/clipuri/pending/<fișier>`).
+- ElevenLabs: model `eleven_v4`, voce `5yDyLuhs9aXazJ9UsLUk` („Detailer ai”), `generations_count: 1` (niciodată retry pe aceeași generare). Transcriere: `creative_add_flow_asset_node` + `creative_transcribe_audio` (eleven_scribe_v1) → `words_download_url`.
+
+## Scriptul (≈120–140 cuvinte, ~45–55 s)
+- **Hook = prima propoziție**, o singură întrebare scurtă care ridică problema privitorului (ex. „Cum scapi de geamurile aburite iarna?”). Fără „De ce…”, fără formulări negative, fără două părți („X. Uite cum…”), fără nișe prea specifice.
+- Apoi: ce se întâmplă de fapt (mecanismul), apoi pașii concreți.
+- Penultima propoziție: `Trimite asta celui care …` (scena `share`).
+- Ultima: `Și urmărește partea următoare: <hook-ul clipului următor>.` (scena `follow`; setează `nextCard(...)` în scene).
+- O scenă = o propoziție (tl.py taie la . ? !). Fără abrevieri cu punct în mijlocul propoziției.
+
+## Stilul vizual (inspirație, nu șablon)
+Se uită la `engine/scenes/*.js` ca referință de stil: fundal închis albastru-noapte, paletă `P` (accent turcoaz #2fe3cf, roșu #ff4d5a, verde #3ddc84, rugină), etichete pill care apar pe cuvântul cheie (MARK), bife/X-uri, mecanismul arătat literal (secțiuni, molecule, săgeți), animație continuă în fiecare scenă. **Fiecare clip își desenează scenele lui, ilustrate specific pe subiect** — se pot refolosi helperii (car, carFront, pov, climatePanel, bottle, doorClose, lockKey, matTop, shoe, sprayCan, towel, etc.), dar compoziția e nouă. Super ilustrativ: privitorul trebuie să înțeleagă și fără sunet.
+
+## Producția unui clip (NN = Nr din Sheet, 2 cifre)
+1. Ia ideea, marchează `În lucru`. Scrie scriptul, verifică factual (WebSearch).
+2. Voce (ElevenLabs, 1 take) → descarcă mp3 în `work/cNN/vo.mp3`; transcriere → `work/cNN/words.json`.
+3. Scrie `engine/scenes/cNN.js` (scene `S.xx=(t,d)=>{...}`, câte una per propoziție minus share/follow, + `nextCard(...)`).
+4. `python3 engine/tools/clip.py setup NN "ids" "cuvinte_hl" '[marks]'` → `timeline` → `sheet NN 0.8` și **uită-te la sh.jpg** (Read). Repară ce arată prost (suprapuneri, elemente tăiate, goluri mari, ceva neclar).
+5. `python3 engine/tools/clip.py render NN` → `work/cNN/out.mp4`, audit 0. Dacă nu e 0, mută elementele și randează doar scenele afectate (`render NN 3 5`).
+6. Copiază în `clipuri/pending/NN_slug.mp4`, commit + push (cu scenele noi), Sheet → `Gata – așteaptă aprobare`, Note = numele fișierului + textul descrierii propuse.
+
+## Descriere / setări la programare
+- Text: hook + emoji, rândul „Trimite-l celui care …”, 5–7 hashtaguri (#masina #iarna … #masinacanoua).
+- TikTok: `title` = hook, PUBLIC_TO_EVERYONE, `isAigc: true` (voce AI realistă).
+- Instagram: REEL, `isAiGenerated: true` (audio AI realist). Trial Reels: nu deocamdată (abia după ~2–5k urmăritori).
+- Facebook: REEL.
+- YouTube: short, titlu = hook + ` #shorts`, public, madeForKids false, AUTOS_VEHICLES, `isAiGeneratedContent: false` (animație — exceptată de YouTube; așa a cerut Claudiu).
+- Ore (Europe/Bucharest): 08:40, 12:40, 17:40, 21:10 — se ajustează după date (getBestTimeToPostByNetwork).
