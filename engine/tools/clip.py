@@ -12,7 +12,7 @@ cmd,k=sys.argv[1],sys.argv[2];d=wd(k)
 if cmd=='setup':
     ids,hl,marks=sys.argv[3].split(','),sys.argv[4].split(','),json.loads(sys.argv[5])
     os.makedirs(d,exist_ok=True)
-    srcs=''.join(f'<script src="file://{os.path.join(ENG,f)}"></script>' for f in ['base.js','common2.js','common3.js',f'scenes/c{k}.js'])
+    srcs=''.join(f'<script src="file://{os.path.join(ENG,f)}"></script>' for f in ['base.js','common2.js','common3.js','fx.js',f'scenes/c{k}.js'])
     open(f'{d}/anim.html','w').write('<!DOCTYPE html><html><head><meta charset="utf-8"><style>@font-face{font-family:Montserrat;src:url(file://'+os.path.join(ENG,'fonts','Montserrat.ttf')+');font-weight:100 900}html,body{margin:0;background:#000}canvas{display:block}</style></head><body><canvas id="c" width="1080" height="1920"></canvas>\n'+srcs+'</body></html>')
     json.dump({"words":"words.json","out":"timeline.json","ids":ids+["share","follow"],"nosplit":[],"hl":hl,"marks":marks},open(f'{d}/cfg.json','w'),ensure_ascii=False)
 elif cmd=='timeline':

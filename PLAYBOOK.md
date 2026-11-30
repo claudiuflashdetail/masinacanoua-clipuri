@@ -23,7 +23,8 @@ Proprietar: Claudiu. Comunicare cu el: **în română**, scurt, fără explicaț
 - Ultima: `Și urmărește partea următoare: <hook-ul clipului următor>.` (scena `follow`; setează `nextCard(...)` în scene).
 - O scenă = o propoziție (tl.py taie la . ? !). Fără abrevieri cu punct în mijlocul propoziției.
 
-## Stilul vizual (inspirație, nu șablon)
+## Stilul vizual (inspirație, nu șablon) — aprobat de Claudiu pe clipul 04 v2
+REGULĂ: niciun cadru static sau „mașină pe fundal gol”. Fiecare scenă are decor complet (drum/autostradă cu `roadScene`, parcare între blocuri `blocks`+`parkingGround`, spălătorie `washBay2`, service `garage`+`liftPosts`, interior `pov`/`cabinSide`), mișcare (mașini care merg cu `drivingCar`, oameni `person`/`seated` care fac acțiunea, sărărița `truck`) și close-up-uri cu `magnifier` pe mecanism. Variază tipul de cadru între scene (larg / close-up / lupă / interior) ca să nu arate identic. Verifică suprapunerile pe un contact sheet la fiecare secundă înainte de randare.
 Se uită la `engine/scenes/*.js` ca referință de stil: fundal închis albastru-noapte, paletă `P` (accent turcoaz #2fe3cf, roșu #ff4d5a, verde #3ddc84, rugină), etichete pill care apar pe cuvântul cheie (MARK), bife/X-uri, mecanismul arătat literal (secțiuni, molecule, săgeți), animație continuă în fiecare scenă. **Fiecare clip își desenează scenele lui, ilustrate specific pe subiect** — se pot refolosi helperii (car, carFront, pov, climatePanel, bottle, doorClose, lockKey, matTop, shoe, sprayCan, towel, etc.), dar compoziția e nouă. Super ilustrativ: privitorul trebuie să înțeleagă și fără sunet.
 
 ## Producția unui clip (NN = Nr din Sheet, 2 cifre)

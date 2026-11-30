@@ -7,42 +7,57 @@ function layers(x,y,w,o={}){ // paint cross-section, top = coat
  if(o.chip){const cx=x+w*.4;X.fillStyle=P.bg;X.beginPath();X.moveTo(cx-60,yy-1);X.lineTo(cx-20,y-90);X.lineTo(cx+30,y-90);X.lineTo(cx+70,yy-1);X.closePath();X.fill();}
  X.restore();return yy;}
 function saltDrop(x,y,r){circ(x,y,r);X.fillStyle='rgba(150,210,240,.9)';X.fill();X.fillStyle='#fff';X.fillRect(x-r*.3,y-r*.3,r*.3,r*.3);X.fillRect(x+r*.1,y,r*.25,r*.25);}
-S.pr0=(t,d)=>{bgGrad('#1b2a3d','#101823');snowfall(t,30,3,.4);X.fillStyle=P.road;X.fillRect(SL,1400,SWD,SB-1400);
- // salt truck far left approaching
- const p=eo(prog(t,0,d));X.save();X.translate(lerp(-300,60,p),1400);X.fillStyle='#ff9f1a';rr(0,-260,300,200,20);X.fill();rr(300,-200,120,140,20);X.fill();X.fillStyle='#14171b';circ(80,-40,45);X.fill();circ(340,-40,45);X.fill();X.restore();
- car(470,1400,120,{});
- const sa=popA(t,d*.4);if(sa>0){X.save();X.translate(740,1050);X.scale(sa,sa);X.fillStyle=P.grn;X.beginPath();X.moveTo(0,-110);X.lineTo(90,-75);X.quadraticCurveTo(90,40,0,110);X.quadraticCurveTo(-90,40,-90,-75);X.closePath();X.fill();txt('?',0,0,90,'#fff','center',900);X.restore();}
+S.pr0=(t,d)=>{roadScene(t,{speed:900,dawn:.2});
+ const ts=135,tx=560+Math.sin(t*1.5)*10,ty=1640;
+ // salt fan thrown backwards onto the car
+ const R2=rnd(33);for(let i=0;i<110;i++){const ph=(t*2.2+R2())%1;const px=tx-20-ph*(420+R2()*260),py=ty-80+(R2()-.5)*60+260*ph*ph-120*ph;X.fillStyle='#f6f6f2';circ(px,py,3+R2()*2);X.fill();}
+ truck(tx,ty,ts,t);
+ const cs=170;drivingCar(-260,1660,cs,t,{dirt:eo(prog(t,0,d))*.9});
+ // salt hits on car body
+ const R=rnd(Math.floor(t*14));for(let i=0;i<10;i++){X.fillStyle='rgba(255,255,255,.9)';circ(-260+cs*(2.5+R()*2),1660-cs*(.4+R()*.6),4);X.fill();}
+ snowfall(t,50,9,.6);
+ const sa=popA(t,d*.55);if(sa>0){X.save();X.translate(540,820);X.scale(sa,sa);X.fillStyle=P.grn;X.beginPath();X.moveTo(0,-110);X.lineTo(90,-75);X.quadraticCurveTo(90,40,0,110);X.quadraticCurveTo(-90,40,-90,-75);X.closePath();X.fill();txt('?',0,0,90,'#fff','center',900);X.restore();}
 };
-S.pr1=(t,d)=>{bgNight();
- // equation: metal + umezeala = rugina
- const a1=popA(t,MARK.metal??d*.5),a2=popA(t,MARK.umezeala??d*.75),a3=popA(t,MARK.rugina??d*.35);
- if(a1>0){X.save();X.translate(290,1000);X.scale(a1,a1);rr(-140,-100,280,200,24);X.fillStyle='#8f9aa6';X.fill();txt('METAL',0,0,40,'#fff','center',900);X.restore();}
- if(a2>0){X.save();X.translate(790,1000);X.scale(a2,a2);X.fillStyle='#5aa9ff';X.beginPath();X.moveTo(0,-130);X.quadraticCurveTo(110,20,0,110);X.quadraticCurveTo(-110,20,0,-130);X.fill();txt('APĂ',0,20,40,'#fff','center',900);X.restore();txt('+',540,1000,110,'#fff','center',900);}
- if(a3>0){X.save();X.translate(540,1450);X.scale(a3,a3);rr(-240,-90,480,180,30);X.fillStyle=P.rust;X.fill();txt('RUGINĂ',0,4,60,'#fff','center',900);X.restore();}
- if(a2>0)txt('=',540,1250,100,'#fff','center',900);
- popLabel('+ SARE = MAI REPEDE',W/2,700,d*.85,40,'#24384c',P.white,t);
+S.pr1=(t,d)=>{garage(t);
+ // close-up of a door sill with a scratch down to metal
+ X.save();X.translate(0,0);rr(60,1060,960,420,40);X.fillStyle='#2c5280';X.fill();X.fillStyle='rgba(255,255,255,.12)';X.fillRect(60,1100,960,30);
+ X.fillStyle='#1b3556';X.fillRect(60,1380,960,100);
+ // scratch
+ X.fillStyle='#9aa5b1';X.beginPath();X.moveTo(380,1230);X.lineTo(700,1250);X.lineTo(690,1280);X.lineTo(370,1262);X.fill();X.restore();
+ const a1=popA(t,MARK.metal??d*.5),a2=popA(t,MARK.umezeala??d*.75);
+ if(a1>0){label('METAL',530,1180,40,1,'#8f9aa6',P.white);}
+ // salty drops falling into scratch
+ if(t>(MARK.umezeala??d*.75)-.6){for(let i=0;i<6;i++){const ph=(t*1.2+i/6)%1;X.fillStyle='rgba(150,210,240,.9)';circ(420+i*50,lerp(700,1250,ph),12);X.fill();X.fillStyle='#fff';X.fillRect(416+i*50,lerp(700,1250,ph)-4,6,6);}}
+ // rust blooms
+ const r=eo(prog(t,MARK.rugina??d*.3,d));X.fillStyle=P.rust;const R=rnd(4);for(let i=0;i<8;i++){X.beginPath();X.ellipse(400+R()*300,1250+(R()-.5)*30,30*r+6*r*R(),14*r,0,0,7);X.fill();}
+ if(a2>0)label('+ APĂ CU SARE',W/2,800,44,1,'#5aa9ff',P.ink);
+ popLabel('RUGINĂ',W/2,1560,MARK.rugina??d*.3,56,P.rust,P.white,t);
 };
-S.pr2=(t,d)=>{bgNight();
- const c=eo(prog(t,MARK.ascunzi??d*.4,d));
- X.save();X.translate(W/2,1100);rr(-300,-200,600,400,40);X.fillStyle='#8f9aa6';X.fill();X.restore();
- X.save();X.translate(W/2,1100-(1-c)*700);X.globalAlpha=c;rr(-320,-220,640,440,50);X.fillStyle=P.paint;X.fill();X.lineWidth=14;X.strokeStyle=P.acc;X.stroke();X.restore();
- for(let i=0;i<6;i++){const ph=(t*1.2+i/6)%1;saltDrop(240+i*120,lerp(600,840+(c>.9?0:200),ph),16);}
- popLabel('ASCUNDE METALUL',W/2,1500,MARK.ascunzi??d*.4,50,P.acc,P.ink,t);
+S.pr2=(t,d)=>{garage(t);
+ const c=eo(prog(t,MARK.ascunzi??d*.35,d*.95));
+ car(40,1660,215,{});
+ // protective sheen sweeping across the body
+ X.save();X.beginPath();X.rect(40,1250,4.7*215*c,420);X.clip();X.globalAlpha=.55;car(40,1660,215,{col:'#7fe9dc',dark:'#2fb8a8'});X.restore();
+ if(c>0&&c<1){const sx=40+4.7*215*c;const g=X.createLinearGradient(sx-60,0,sx+20,0);g.addColorStop(0,'rgba(47,227,207,0)');g.addColorStop(1,'rgba(255,255,255,.9)');X.fillStyle=g;X.fillRect(sx-60,1300,80,360);}
+ // salt grains bouncing off
+ const R=rnd(4);for(let i=0;i<14;i++){const ph=(t*1.3+R())%1;const x=140+R()*820;const hitY=1400+R()*180;const y=ph<.6?lerp(700,hitY,ph/.6):hitY-Math.sin((ph-.6)/.4*Math.PI)*90;X.fillStyle='#f6f6f2';circ(x+(ph>.6?(ph-.6)*120:0),y,6);X.fill();}
+ popLabel('ASCUNDE METALUL',W/2,780,MARK.ascunzi??d*.35,50,P.acc,P.ink,t);
 };
-S.pr3=(t,d)=>{bgNight();
- const p=prog(t,MARK.decontamineaza??d*.4,d);
- const yTop=layers(140,1300,800,{});
- // contaminants on top, removed by clay
- const R=rnd(9);for(let i=0;i<24;i++){const x=160+R()*760;if(x<140+800*eo(p))continue;X.fillStyle=i%3?'#6b4a2e':'#c8b896';circ(x,yTop-8,8+R()*6);X.fill();}
- if(p>0&&p<1){X.save();X.translate(140+800*eo(p),yTop-40);rr(-80,-50,160,70,30);X.fillStyle='#4fb0ff';X.fill();X.restore();}
- popLabel('SPALĂ',300,700,MARK.spala??.2,48,'#24384c',P.white,t);popLabel('DECONTAMINEAZĂ',720,700,MARK.decontamineaza??d*.4,44,P.acc,P.ink,t);
- popLabel('DIRECT PE LAC',W/2,1500,MARK.lac??d*.8,44,P.acc,P.ink,t);
+S.pr3=(t,d)=>{garage(t);const m2=MARK.decontamineaza??d*.4;
+ car(40,1660,215,{});
+ if(t<m2){foam(80,1350,900,280,1,5);const ax=lerp(300,820,(Math.sin(t*3)+1)/2);person(ax-40,1720,.8,{t,arm:-1.9,coat:'#2f4a6b',hold:(hx,hy)=>{X.fillStyle='#ffcc33';rr(hx-40,hy-10,80,60,24);X.fill();}});
+  drops(540,1610,8,t,700,60,6);label('SPALĂ BINE',W/2,780,48,1,'#24384c',P.white);}
+ else{magnifier(W/2,1050,300,()=>{X.fillStyle='#0f1720';X.fillRect(W/2-320,730,640,640);const p=prog(t,m2,d);layers(W/2-280,1220,560,{});
+   const R=rnd(9);for(let i=0;i<24;i++){const x=W/2-270+R()*540;if(x<W/2-280+560*eo(p))continue;X.fillStyle=i%3?'#6b4a2e':'#c8b896';circ(x,1176,8+R()*6);X.fill();}
+   X.save();X.translate(W/2-280+560*eo(p),1140);rr(-70,-40,140,60,26);X.fillStyle='#4fb0ff';X.fill();X.restore();});
+  label('DECONTAMINEAZĂ',W/2,640,46,1,P.acc,P.ink);popLabel('DIRECT PE LAC',W/2,1450,MARK.lac??d*.8,44,P.acc,P.ink,t);}
 };
-S.pr4=(t,d)=>{bgNight();
- const opts=[['CEARĂ','#e8c66a',MARK.ceara??d*.4],['SEALANT','#7ad3ff',MARK.sealant??d*.6],['CERAMICĂ',P.acc,MARK.ceramica??d*.8]];
- opts.forEach(([n,c,at],i)=>{const a=popA(t,at);if(a<=0)return;X.save();X.translate(W/2,820+i*280);X.scale(a,a);rr(-330,-100,660,200,40);X.fillStyle='#1c2531';X.fill();X.lineWidth=8;X.strokeStyle=c;X.stroke();circ(-230,0,50);X.fillStyle=c;X.fill();txt(n,50,4,58,'#fff','center',900);X.restore();});
+S.pr4=(t,d)=>{garage(t);
+ car(40,1660,215,{});const R=rnd(Math.floor(t*4));for(let i=0;i<4;i++){const x=150+R()*800,y=1360+R()*250;X.save();X.translate(x,y);X.rotate(t);X.fillStyle='rgba(255,255,255,.9)';for(let k=0;k<4;k++){X.rotate(Math.PI/2);X.beginPath();X.moveTo(0,0);X.lineTo(6,-26);X.lineTo(-6,-26);X.fill();}X.restore();}
+ const opts=[['CEARĂ','#e8c66a',MARK.ceara??d*.4,220],['SEALANT','#7ad3ff',MARK.sealant??d*.6,540],['CERAMICĂ',P.acc,MARK.ceramica??d*.8,860]];
+ opts.forEach(([n,c,at,x])=>{const a=popA(t,at);if(a<=0)return;X.save();X.translate(x,900);X.scale(a*.62,a*.62);bottle(0,0,1,{col:c,level:.85});X.restore();label(n,x,1120,38,1,c,P.ink);});
 };
-S.pr5=(t,d)=>{bgNight();
+S.pr5=(t,d)=>{bgGrad('#1d2838','#0f1620');{const R=rnd(12);X.strokeStyle='rgba(170,210,240,.5)';X.lineWidth=3;for(let i=0;i<90;i++){const x=SL+R()*SWD,y=((R()*SHT+t*1400)%SHT)+ST;X.beginPath();X.moveTo(x,y);X.lineTo(x-10,y+40);X.stroke();}}
  // two panels: unprotected (drops sit) vs protected (drops slide)
  [[100,false,'FĂRĂ'],[570,true,'CU PROTECȚIE']].forEach(([x,prot,n])=>{X.save();X.translate(x+205,1100);X.rotate(-.25);rr(-205,-260,410,520,30);X.fillStyle=P.paint;X.fill();if(prot){X.lineWidth=10;X.strokeStyle=P.acc;X.stroke();}
   const R=rnd(prot?3:4);for(let i=0;i<9;i++){const bx=-160+R()*320,by0=-220+R()*300;const by=prot?((by0+260+t*260*(.8+R()*.4))%520)-260:by0;
@@ -50,43 +65,50 @@ S.pr5=(t,d)=>{bgNight();
   X.restore();label(n,x+205,700,40,1,prot?P.acc:P.red,prot?P.ink:P.white);});
  popLabel('ALUNECĂ',785,1520,MARK.aluneca??d*.4,48,P.acc,P.ink,t);popLabel('STĂ PE LAC',315,1520,MARK.stea??d*.8,44,P.red,P.white,t);
 };
-S.pr6=(t,d)=>{bgGrad('#1b2a3d','#101823');X.fillStyle=P.road;X.fillRect(SL,1350,SWD,SB-1350);
- car(80,1350,198,{});
- // magnifier hits hood, then sills
- const spots=[[870,1170,MARK.capota??d*.5,'CAPOTĂ'],[520,1290,MARK.praguri??d*.8,'PRAGURI']];
- spots.forEach(([x,y,at,n])=>{const a=popA(t,at);if(a<=0)return;X.save();X.translate(x,y);X.scale(a,a);X.lineWidth=10;X.strokeStyle=P.yel;circ(0,0,60);X.stroke();X.fillStyle=P.rust;circ(0,0,10);X.fill();X.restore();label(n,x,n==='PRAGURI'?y+120:y-120,40,1,P.yel,P.ink);});
- popLabel('CAUTĂ CIUPITURILE',W/2,700,MARK.ciupiturile??.3,46,P.acc,P.ink,t);
+S.pr6=(t,d)=>{const hit=MARK.capota??d*.5;
+ if(t<hit+.6){roadScene(t,{speed:900,dawn:.2});truck(560,1640,135,t);drivingCar(-260,1660,170,t,{dirt:.5});
+  const pp=prog(t,hit-1,hit);if(pp>0&&pp<1){X.fillStyle='#6b5a48';circ(lerp(520,260,pp),lerp(1560,1430,pp)-Math.sin(pp*Math.PI)*160,12);X.fill();}
+  if(t>hit&&t<hit+.15){X.fillStyle='rgba(255,255,255,.5)';X.fillRect(SL,ST,SWD,SHT);}
+  popLabel('CAUTĂ CIUPITURILE',W/2,800,MARK.ciupiturile??.3,46,P.acc,P.ink,t);}
+ else{garage(t);car(40,1660,215,{});
+  const spots=[[880,1470,hit,'CAPOTĂ',-130],[500,1585,MARK.praguri??d*.8,'PRAGURI',-150]];
+  spots.forEach(([x,y,at,n,dy])=>{const a=popA(t,at);if(a<=0)return;X.save();X.translate(x,y);X.scale(a,a);X.lineWidth=10;X.strokeStyle=P.yel;circ(0,0,60);X.stroke();X.fillStyle=P.rust;circ(0,0,10);X.fill();X.restore();label(n,x,y+dy,40,1,P.yel,P.ink);});}
 };
-S.pr7=(t,d)=>{bgNight();
+const pr7in=(t,d)=>{bgNight();
  const y=1250;layers(140,y,800,{chip:true});
  // salt water enters the chip, rust grows
  const p=prog(t,MARK.poarta??d*.4,d);
  for(let i=0;i<5;i++){const ph=(t*.9+i/5)%1;saltDrop(lerp(430,460,ph),lerp(780,y-90,ph),14);}
  X.fillStyle=P.rust;X.beginPath();X.ellipse(460,y-60,50+180*eo(p),26+20*eo(p),0,0,7);X.fill();
- popLabel('PÂNĂ LA METAL',W/2,700,MARK.metal7??d*.3,44,P.red,P.white,t);popLabel('POARTĂ PENTRU RUGINĂ',W/2,1480,MARK.poarta??d*.4,44,P.rust,P.white,t);
+ 
 };
-S.pr8=(t,d)=>{bgNight();
+S.pr7=(t,d)=>{garage(t);car(40,1660,215,{});X.strokeStyle=P.yel;X.lineWidth=8;circ(880,1470,40);X.stroke();X.strokeStyle='rgba(233,238,243,.6)';X.lineWidth=6;X.beginPath();X.moveTo(880,1470);X.lineTo(700,1250);X.stroke();
+ magnifier(540,1000,330,()=>{X.save();X.translate(540,1000);X.scale(.78,.78);X.translate(-540,-1150);pr7in(t,d);X.restore();});
+ popLabel('PÂNĂ LA METAL',W/2,590,MARK.metal7??d*.3,44,P.red,P.white,t);popLabel('POARTĂ PENTRU RUGINĂ',W/2,1740,MARK.poarta??d*.4,44,P.rust,P.white,t);};
+const pr8in=(t,d)=>{bgNight();
  const y=1250;const f=eo(prog(t,MARK.creion??d*.25,d*.85));
  layers(140,y,800,{chip:f<.95});
  if(f>0){X.save();X.beginPath();X.rect(370,y-260,180,260);X.clip();X.fillStyle=P.paint;X.fillRect(370,y-262+ (1-f)*80,180,180*f);X.restore();}
  // pen
  X.save();X.translate(560-f*80,y-300);X.rotate(.6);X.fillStyle='#e9eef3';rr(-20,-260,40,260,12);X.fill();X.fillStyle=P.paint;rr(-20,-20,40,40,8);X.fill();X.restore();
- popLabel('CREION DE RETUȘ',W/2,700,MARK.creion??d*.25,46,P.acc,P.ink,t);popCheck(860,1480,55,d*.88,t);
+ 
 };
-S.pr9=(t,d)=>{bgGrad('#1b2a3d','#101823');
- // car tilts showing underside
- const r=eo(prog(t,0,d*.6));X.save();X.translate(W/2,1250);X.rotate(-r*.35);car(-460,0,198,{});
- if(r>.3){X.fillStyle='#4a525c';rr(-420,0,840,40,10);X.fill();X.fillStyle='#2a3038';for(let i=0;i<6;i++){rr(-380+i*130,10,90,20,6);X.fill();}}
- X.restore();popLabel('DEDESUBT',W/2,700,MARK.dedesubtul??d*.3,56,P.acc,P.ink,t);
+S.pr8=(t,d)=>{garage(t);car(40,1660,215,{});X.strokeStyle=P.yel;X.lineWidth=8;circ(880,1470,40);X.stroke();X.strokeStyle='rgba(233,238,243,.6)';X.lineWidth=6;X.beginPath();X.moveTo(880,1470);X.lineTo(700,1250);X.stroke();
+ magnifier(540,1000,330,()=>{X.save();X.translate(540,1000);X.scale(.78,.78);X.translate(-540,-1150);pr8in(t,d);X.restore();});
+ popLabel('CREION DE RETUȘ',W/2,590,MARK.creion??d*.25,46,P.acc,P.ink,t);popCheck(860,700,55,d*.88,t);};
+S.pr9=(t,d)=>{garage(t);const up=eo(prog(t,0,d*.8));const y=1660-up*480;
+ liftPosts(y+10);car(40,y,215,{});
+ if(up>.3){X.fillStyle='#4a525c';rr(160,y-40,760,34,10);X.fill();X.fillStyle='#2a3038';for(let i=0;i<6;i++){rr(200+i*120,y-20,80,14,6);X.fill();}X.fillStyle=P.rust;for(let i=0;i<8;i++){circ(200+i*95,y-10,8);X.fill();}}
+ popLabel('DEDESUBTUL MAȘINII',W/2,700,MARK.dedesubtul??d*.3,52,P.acc,P.ink,t);
 };
-S.pr10=(t,d)=>{bgNight();
- // underside view: chassis rails, sills
- X.fillStyle='#2a3038';rr(140,700,800,900,60);X.fill();X.fillStyle='#14171b';[[200,760],[200,1400],[760,760],[760,1400]].forEach(([x,y])=>{rr(x,y,120,180,30);X.fill();});
- X.fillStyle='#4a525c';rr(360,760,60,800,14);X.fill();rr(660,760,60,800,14);X.fill();rr(160,1080,760,60,14);X.fill();
- const f=eo(prog(t,MARK.tratament??d*.2,d*.85));
- X.save();X.beginPath();X.rect(140,700,800*f,900);X.clip();X.fillStyle='rgba(30,30,30,.75)';rr(140,700,800,900,60);X.fill();X.strokeStyle=P.acc;X.lineWidth=10;rr(140,700,800,900,60);X.stroke();X.restore();
- if(f>0&&f<1)sprayMist(140+800*f,1150,Math.PI*.5,t,200,'rgba(60,60,60,');
- popLabel('ANTICOROZIV',W/2,620,MARK.tratament??d*.2,48,P.acc,P.ink,t);
- popLabel('ȘASIU + PRAGURI',W/2,1700,MARK.sasiu??d*.45,44,'#24384c',P.white,t);
+S.pr10=(t,d)=>{garage(t);const y=1080;liftPosts(y+10);car(40,y,215,{});
+ const f=eo(prog(t,MARK.tratament??d*.15,d*.9));
+ // underside rail with coating spreading
+ X.fillStyle='#6b737d';rr(160,y-36,760,40,12);X.fill();X.fillStyle='#1a1d21';rr(160,y-36,760*f,40,12);X.fill();X.strokeStyle=P.acc;X.lineWidth=4;if(f>0)rr(160,y-36,760*f,40,12),X.stroke();
+ const gx=160+760*f;sprayMist(gx,y+40,-Math.PI/2,t,140,'rgba(40,40,40,');
+ // mechanic with spray gun
+ person(gx+40,1720,.95,{t,arm:-2.6,coat:'#2f4a6b',hat:'#ffcc33',hold:(hx,hy)=>{X.fillStyle='#2a3038';rr(hx-14,hy-60,28,90,8);X.fill();}});
+ popLabel('ANTICOROZIV',W/2,640,MARK.tratament??d*.15,50,P.acc,P.ink,t);
+ popLabel('ȘASIU + PRAGURI',W/2,1420,MARK.sasiu??d*.45,44,'#24384c',P.white,t);
 };
 nextCard('CÂT DE DES\nSPELI IARNA?',(t)=>{X.save();X.scale(.5,.5);calendar(0,0,.5,[3,10,17],t);X.restore();});
