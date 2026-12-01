@@ -17,7 +17,7 @@ S.f2=(t,d)=>{ // factory: robot arm coats the headlights
  bgGrad('#2a3340','#161c24');X.fillStyle='#3a4552';X.fillRect(SL,ST,SWD,620-ST);X.fillStyle='#ffd34d';for(let i=0;i<4;i++){rr(120+i*240,600,160,16,8);X.fill();}X.fillStyle='#525d6a';X.fillRect(SL,1600,SWD,SB-1600);
  X.fillStyle='#2b313a';X.fillRect(SL,1560,SWD,40);for(let i=0;i<12;i++){X.fillStyle='#3d4650';circ(SL+i*110+((t*80)%110),1580,16);X.fill();}
  const c=eo(prog(t,.2,d*.75));frontCar(540,1560,.95,{L:{uv:c},R:{uv:c},t});
- const hx=540-320*.95+lerp(0,640*.95,(Math.sin(t*1.5)+1)/2),hy=1560-210*.95;X.strokeStyle='#e5a03a';X.lineWidth=36;X.lineCap='round';X.beginPath();X.moveTo(1000,700);X.lineTo(820,820);X.lineTo(hx+40,hy-230);X.stroke();X.fillStyle='#2b313a';rr(hx+10,hy-260,60,70,14);X.fill();sprayCone(hx+40,hy-190,1.57,t,170,'rgba(120,210,255,',24);
+ const hx=540-320*.95+lerp(0,640*.95,(Math.sin(t*1.5)+1)/2),hy=1560-210*.95;X.fillStyle='#3a4552';X.fillRect(hx-30,640,60,40);X.strokeStyle='#e5a03a';X.lineWidth=34;X.lineCap='round';X.beginPath();X.moveTo(hx,680);X.lineTo(hx,hy-150);X.lineTo(hx+70,hy-110);X.stroke();X.fillStyle='#2b313a';rr(hx+50,hy-125,60,60,14);X.fill();sprayCone(hx+80,hy-70,2.1,t,120,'rgba(120,210,255,',24);
  popLabel('DIN FABRICĂ',W/2,700,.2,42,'#1e2a38',P.white,t);popLabel('STRAT CARE LE APĂRĂ DE SOARE',W/2,1700,MARK.soare??d*.5,34,'#3fb8e6',P.ink,t);};
 S.f3=(t,d)=>{ // years on the road
  roadScene(t,{salt:1,spray:1,dawn:1});sunBig(880,420,60,t);const f=eo(prog(t,.1,d*.9));

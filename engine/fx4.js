@@ -46,7 +46,7 @@ function lensSection(x0,y,w,o={}){ // cross-section: UV coat over plastic
  if(coat>0){const R=rnd(3);X.fillStyle=`rgba(60,190,255,${.85*coat})`;for(let x=x0;x<x0+w;x+=10){const gap=worn>0&&R()<worn;if(!gap)X.fillRect(x,y-24,10,24);}}
  txt('PLASTIC',x0+w-24,y+ph/2,26,'rgba(20,30,40,.8)','right',800);if(coat>0)txt('STRAT UV',x0+w-24,y-40,24,'#7fd6ff','right',800);}
 function sandBlock(x,y,sc,rot=0){X.save();X.translate(x,y);X.rotate(rot);X.scale(sc,sc);X.fillStyle='#2a3038';rr(-90,-60,180,70,14);X.fill();X.fillStyle='#c9a46a';rr(-96,6,192,22,6);X.fill();X.fillStyle='rgba(120,90,50,.5)';for(let i=0;i<30;i++){circ(-90+(i*37)%180,10+(i*13)%16,2);X.fill();}X.restore();}
-function polisherTool(x,y,sc,t,col='#e5484d'){X.save();X.translate(x,y);X.scale(sc,sc);X.fillStyle='#22262e';rr(-60,-260,120,200,30);X.fill();X.fillStyle='#ffcc33';rr(-50,-300,240,70,30);X.fill();X.fillStyle='#3a414b';rr(-20,-70,40,40,8);X.fill();X.save();X.rotate(Math.sin(t*30)*.06);X.fillStyle=col;X.beginPath();X.ellipse(0,-20,130,26,0,0,7);X.fill();X.restore();X.restore();}
+function polisherTool(x,y,sc,t,col='#e5484d'){X.save();X.translate(x,y);X.scale(sc,sc);X.fillStyle='#8a94a0';rr(-60,-260,120,200,30);X.fill();X.fillStyle='#ffcc33';rr(-50,-300,240,70,30);X.fill();X.fillStyle='#5d6670';rr(-20,-70,40,40,8);X.fill();X.fillStyle='#2b313a';rr(160,-290,30,50,10);X.fill();X.save();X.rotate(Math.sin(t*30)*.06);X.fillStyle=col;X.beginPath();X.ellipse(0,-20,130,26,0,0,7);X.fill();X.restore();X.restore();}
 function headBeam(x,y,len,spread,a){X.save();const g=X.createLinearGradient(x,y,x+len,y);g.addColorStop(0,`rgba(255,250,215,${a})`);g.addColorStop(1,'rgba(255,250,215,0)');X.fillStyle=g;X.beginPath();X.moveTo(x,y-20);X.lineTo(x+len,y-spread);X.lineTo(x+len,y+spread);X.lineTo(x,y+20);X.fill();X.restore();}
 function nightRoad(t,G){nightSky(G);X.fillStyle='#22272e';X.fillRect(SL,G,SWD,SB-G);X.fillStyle='rgba(255,255,255,.6)';for(let i=0;i<8;i++){const x=((i*260-t*400)%2200+2200)%2200-400;X.fillRect(x,G+300,140,14);}}
 // ---- smells / AC ----
@@ -180,6 +180,6 @@ function washLot(t,G){daySky(G);X.fillStyle='#6f7884';X.fillRect(SL,G,SWD,SB-G);
 function studio(t){bgGrad('#e9edf2','#c9d1da');X.fillStyle='#f4f6f8';X.fillRect(SL,ST,SWD,520-ST);
  for(let i=0;i<6;i++){X.save();X.translate(150+i*160,420);X.fillStyle='#ffffff';X.beginPath();for(let k=0;k<6;k++){const a=k/6*6.28;X.lineTo(Math.cos(a)*60,Math.sin(a)*60);}X.closePath();X.strokeStyle='#fff';X.lineWidth=10;X.stroke();X.restore();}
  glow(540,420,500,'rgba(255,255,255,A)',.5);X.fillStyle='#aeb7c2';X.fillRect(SL,1660,SWD,SB-1660);X.fillStyle='rgba(255,255,255,.25)';X.fillRect(SL,1660,SWD,30);
- X.fillStyle='#2b3646';rr(60,800,140,700,14);X.fill();X.fillStyle='#ffcc66';for(let i=0;i<4;i++){rr(80,840+i*150,100,110,10);X.fill();}}
+ X.fillStyle='#b9c2cc';X.fillRect(SL,1240,SWD,8);}
 function panelWall(t){bgGrad('#2b3646','#1b232f');X.strokeStyle='rgba(255,255,255,.05)';X.lineWidth=3;for(let i=0;i<20;i++){X.beginPath();X.moveTo(SL,ST+i*100);X.lineTo(SR,ST+i*100);X.stroke();}}
 function rainLines(t,n=60,a=.5){X.save();X.strokeStyle=`rgba(200,225,245,${a})`;X.lineWidth=3;const R=rnd(2);for(let i=0;i<n;i++){const ph=(t*1.6+R())%1;const rx=SL+R()*SWD,ry=ST+ph*SHT;X.beginPath();X.moveTo(rx,ry);X.lineTo(rx-8,ry+40);X.stroke();}X.restore();}

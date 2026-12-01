@@ -3,7 +3,7 @@ S.p0=(t,d)=>{ // supermarket parking: white car covered in orange dots, owner pu
  const G=1240;parkingLot(t,G);
  speckledCar(80,1640,200,t,eo(prog(t,0,d*.6)));
  personD(990,1700,.78,{t,face:-1,arm:.1});
- const m=popA(t,d*.35);if(m>0){X.save();X.translate(560,820);X.scale(m,m);magnifier(0,0,190,()=>{X.fillStyle='#f1f3f5';X.fillRect(-190,-190,380,380);ironDots(-180,-180,360,360,70,4,1,2.4);});X.restore();}
+ const m=popA(t,d*.35);if(m>0){X.save();X.globalAlpha=cl(m);X.strokeStyle=P.acc;X.lineWidth=5;X.setLineDash([12,10]);X.beginPath();X.moveTo(560,1010);X.lineTo(520,1440);X.stroke();X.setLineDash([]);X.restore();X.save();X.translate(560,820);X.scale(m,m);magnifier(0,0,190,()=>{X.fillStyle='#f1f3f5';X.fillRect(-190,-190,380,380);ironDots(-180,-180,360,360,70,4,1,2.4);});X.restore();}
  const q=popA(t,d*.6);if(q>0){X.save();X.translate(880,1000);X.scale(q,q);circ(0,0,62);X.fillStyle=P.acc;X.fill();txt('?',0,6,84,P.ink,'center',900);X.restore();}
 };
 S.p1=(t,d)=>{ // zoom into the white door in the parking lot; flakes land and rust
@@ -27,15 +27,16 @@ S.p3=(t,d)=>{ // railway + construction site
  popLabel('CALEA FERATĂ',300,1560,MARK.ferata??d*.3,40,'#7a3d2a',P.white,t);
  popLabel('ȘANTIERE',800,1660,MARK.santiere??d*.6,40,'#c9a227',P.ink,t);
 };
-S.p4=(t,d)=>{ // white vs dark car: dots everywhere, only visible on white
- const G=1160;dayStreet(t,G);
- X.save();X.translate(0,1100);X.scale(.6,.6);speckledCar(0,0,200,t,1);X.restore();
- X.save();X.translate(500,1100);X.scale(.6,.6);carD(0,0,200,{col:'#2b2f36',t});X.restore();
- popLabel('SE VĂD UȘOR',270,1180,MARK.vad??d*.2,36,P.rust2,P.white,t);
- const m=popA(t,MARK.toate??d*.55);if(m>0){X.save();X.translate(800,1420);X.scale(m,m);magnifier(0,0,170,()=>{X.fillStyle='#2b2f36';X.fillRect(-170,-170,340,340);ironDots(-160,-160,320,320,50,6,.9,2.2);});X.restore();}
- popLabel('LE AU TOATE MAȘINILE',W/2,1680,MARK.toate??d*.55,40,P.acc,P.ink,t);
-};
-S.p5=(t,d)=>{if(carIntro(t,'#eef1f4',(tt)=>parkingLot(tt,1100)))return; // cross-section: particles embedded in clear coat, shampoo mitt passes, they stay
+S.p4=(t,d)=>{ // two cars parked at the curb, one magnifier on each door
+ const G=1160;dayStreet(t,G);X.fillStyle='#b9c0c8';X.fillRect(SL,1610,SWD,24);
+ X.save();X.translate(20,1610);X.scale(.98,.98);speckledCar(0,0,105,t,1);X.restore();
+ X.save();X.translate(555,1610);carD(0,0,105,{col:'#1f232a',t});X.restore();
+ const mg=(cx,cy,bx,by,col,at)=>{const a=popA(t,at);if(a<=.02)return;X.save();X.globalAlpha=cl(a);X.strokeStyle=P.acc;X.lineWidth=5;X.setLineDash([12,10]);X.beginPath();X.moveTo(cx,cy+170);X.lineTo(bx,by);X.stroke();X.setLineDash([]);X.restore();
+  X.save();X.translate(cx,cy);X.scale(a,a);magnifier(0,0,170,()=>{X.fillStyle=col;X.fillRect(-170,-170,340,340);ironDots(-160,-160,320,320,45,6,1,1.6);});X.restore();};
+ mg(270,1000,260,1500,'#f1f3f5',MARK.vad??d*.15);mg(810,1000,800,1500,'#1f232a',MARK.toate??d*.5);
+ popLabel('PE ALBĂ SE VĂD',270,1240,MARK.vad??d*.15,32,P.rust2,P.white,t);popLabel('PE ÎNCHISĂ NU SE VĂD',810,1240,MARK.toate??d*.5,30,'#1e2a38',P.white,t);
+ popLabel('DAR LE AU TOATE MAȘINILE',W/2,1720,MARK.toate??d*.55,38,P.acc,P.ink,t);};
+S.p5=(t,d)=>{if(carIntro(t,'#eef1f4'))return; // cross-section: particles embedded in clear coat, shampoo mitt passes, they stay
  bgGrad('#101820','#19232f');const tops=paintSection(SL,1200,SWD,{col:'#eef1f4'});
  const R=rnd(14);for(let i=0;i<12;i++){const x=SL+120+i*((SWD-240)/11)+R()*20;X.save();X.translate(x,tops[0]+18);metalFlake(0,0,22,R()*3,'#c0582c');X.restore();}
  const mx=lerp(-200,1200,prog(t,d*.1,d*.7));mitt(mx,tops[0]-90,1,0,'#2fe3cf');foam(mx-120,tops[0]-140,240,60,1,4);

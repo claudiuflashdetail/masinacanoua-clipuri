@@ -18,11 +18,11 @@ S.w3=(t,d)=>{const G=1160;dayStreet(t,G);const s=240,x=-200,y=1640;carD(x,y,s,{c
  X.save();X.translate(x,y);X.scale(s,s);carBodyPath();X.restore();X.save();X.clip();beads(SL,y-1.45*s,SWD,1.1*s,70,t,6,1.3);const R=rnd(5);for(let i=0;i<14;i++){const ph=(t*.7+R())%1;beads(SL+R()*SWD,lerp(y-1.3*s,y-.3*s,ph),14,14,1,t,i,1.5);}X.restore();
  const m=popA(t,MARK.picaturi??.3);if(m>.02){X.save();X.translate(560,820);X.scale(m,m);magnifier(0,0,180,()=>{X.fillStyle='#8a1f2b';X.fillRect(-180,-180,360,360);beads(-170,-170,340,340,14,t,3,2.6);});X.restore();}
  popLabel('APA FACE PICĂTURI',W/2,560,MARK.picaturi??.2,44,'#3fb8e6',P.ink,t);popLabel('SE MURDĂREȘTE MAI GREU',W/2,1700,MARK.greu??d*.6,40,P.grn,P.ink,t);};
-S.w4=(t,d)=>{if(carIntro(t,'#8a1f2b',(tt)=>{dayStreet(tt,1100);rainLines(tt);}))return;bgGrad('#101820','#19232f');const tops=paintSection(SL,1320,SWD,{col:'#8a1f2b'});const f=eo(prog(t,.3,d*.85));
- X.save();X.beginPath();X.rect(SL,0,SWD,H);X.clip();const R=rnd(9);for(let x=SL;x<SR;x+=24){if(R()<f*.9)continue;X.fillStyle='rgba(255,205,90,.85)';X.fillRect(x,tops[0]-16,24,16);}X.restore();
- X.save();X.translate(540,880);X.scale(1.7,1.7);weekStrip(-180,-60,4,Math.min(4,1+Math.floor(f*4)),'SĂPTĂMÂNI');X.restore();
+S.w4=(t,d)=>{const G=1160;dayStreet(t,G);rainLines(t);const s=240,x=-200,y=1640;carD(x,y,s,{col:'#8a1f2b',t});const f=eo(prog(t,.3,d*.85));
+ X.save();X.translate(x,y);X.scale(s,s);carBodyPath();X.restore();X.save();X.clip();beads(SL,y-1.45*s,SWD,1.1*s,Math.round(70*(1-f))+4,t,6,1.3);X.fillStyle=`rgba(150,200,235,${.35*f})`;X.fillRect(SL,y-1.5*s,SWD,1.3*s);X.restore();
+ X.save();X.translate(540,860);X.scale(1.6,1.6);weekStrip(-180,-60,4,Math.min(4,1+Math.floor(f*4)),'SĂPTĂMÂNI');X.restore();
  popLabel('CÂTEVA SĂPTĂMÂNI',W/2,600,MARK.saptamani??.3,44,'#ffcc66',P.ink,t);
- const c=popA(t,MARK.luni??d*.75);if(c>0){label('NU LUNI',W/2,1150,44,cl(c),P.red,P.white);}};
+ const c=popA(t,MARK.luni??d*.75);if(c>.02){label('NU LUNI',W/2,1700,44,cl(c),P.red,P.white);}};
 S.w5=(t,d)=>{garage(t);const s=210,x=-240,y=1560;carD(x,y,s,{col:'#8a1f2b',t});
  const pass=prog(t,.1,d*.55);const px=lerp(100,800,(Math.sin(t*2)+1)/2);if(pass<1){applicatorPad(px,y-1.0*s,.8);}
  X.save();X.translate(x,y);X.scale(s,s);carBodyPath();X.restore();X.save();X.clip();X.fillStyle=`rgba(255,240,200,${.25*eo(pass)})`;X.fillRect(SL,y-1.5*s,SWD*eo(pass),1.2*s);X.restore();

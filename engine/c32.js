@@ -3,7 +3,7 @@ function spongeY(x,y,sc,rot=0){X.save();X.translate(x,y);X.rotate(rot);X.scale(s
 function brushP(x,y,sc,rot=0){X.save();X.translate(x,y);X.rotate(rot);X.scale(sc,sc);X.fillStyle='#2f6fb5';rr(-15,-160,30,160,12);X.fill();X.fillStyle='#1d2430';rr(-110,-10,220,40,10);X.fill();X.fillStyle='#3b4452';for(let i=0;i<26;i++)X.fillRect(-106+i*8.2,30,3.6,50);X.restore();}
 S.c0=(t,d)=>{const G=1160;studio(t);X.save();X.translate(40,1620);carD(0,0,210,{col:'#0f3d5c',t});X.restore();
  X.save();X.translate(40,1620);X.scale(210,210);carBodyPath();X.restore();X.save();X.clip();const sx=lerp(-200,1300,(t*.4)%1);const g=X.createLinearGradient(sx-120,0,sx+120,0);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.55)');g.addColorStop(1,'rgba(255,255,255,0)');X.fillStyle=g;X.fillRect(SL,1100,SWD,600);X.restore();
- const s=popA(t,d*.3);if(s>0){X.save();X.translate(540,780);X.scale(s,s);shield(0,0,1);X.restore();}
+ personD(980,1720,.75,{t,face:-1,arm:-1.2,hold:(hx,hy)=>applicatorPad(hx,hy+10,.45,'#8cf0ff')});
  const q=popA(t,d*.6);if(q>0){X.save();X.translate(760,640);X.scale(q,q);circ(0,0,56);X.fillStyle=P.acc;X.fill();txt('?',0,6,76,P.ink,'center',900);X.restore();}};
 S.c1=(t,d)=>{const G=1160;dayStreet(t,G);X.save();X.translate(60,1600);carD(0,0,200,{col:'#0f3d5c',t});X.restore();
  X.save();X.fillStyle='rgba(120,220,255,.18)';X.strokeStyle='rgba(140,240,255,.8)';X.lineWidth=6;X.beginPath();X.ellipse(540,1440,520,300,0,Math.PI,0);X.fill();X.stroke();X.restore();
@@ -29,7 +29,7 @@ S.c4=(t,d)=>{const G=1160;washBay2(t);const s=240,x=-200,y=1640;carD(x,y,s,{col:
  popLabel('TOT LASĂ URME',W/2,1700,MARK.urme??d*.85,44,P.red,P.white,t);};
 S.c5=(t,d)=>{X.save();rr(SL,ST,SWD,SHT,0);X.clip();roadScene(t,{dawn:1});X.restore();X.save();X.translate(60,1220);X.scale(.9,.9);carD(0,0,200,{col:'#0f3d5c',t,spin:1});X.restore();
  const hit=MARK.pietrele??d*.3;const p=prog(t,hit-.6,hit);if(p<1){stone(lerp(1100,880,p),lerp(900,1040,p),16,t*6);}else{chipMark(880,1050,18);}
- const z=popA(t,hit+.2);if(z>0){X.save();X.translate(820,700);X.scale(z,z);magnifier(0,0,150,()=>{X.fillStyle='#0f3d5c';X.fillRect(-150,-150,300,300);chipMark(0,0,60);});X.restore();}
+ const z=popA(t,hit+.2);if(z>0){X.save();X.globalAlpha=cl(z);X.strokeStyle=P.acc;X.lineWidth=5;X.setLineDash([12,10]);X.beginPath();X.moveTo(820,850);X.lineTo(880,1040);X.stroke();X.setLineDash([]);X.restore();X.save();X.translate(820,700);X.scale(z,z);magnifier(0,0,150,()=>{X.fillStyle='#0f3d5c';X.fillRect(-150,-150,300,300);chipMark(0,0,60);});X.restore();}
  popLabel('PIETRELE DE PE DRUM',W/2,1500,hit,40,'#7d7368',P.white,t);popCross(W/2,1650,40,hit+.3,t);};
 S.c6=(t,d)=>{const ph=MARK.scoase??d*.55;garage(t);const s=230,x=-300,y=1600;carD(x,y,s,{col:'#0f3d5c',t});
  X.save();X.translate(x,y);X.scale(s,s);carBodyPath();X.restore();X.save();X.clip();glow(560,1380,150,'rgba(255,240,200,A)',.9);X.save();X.translate(560,1380);X.scale(1,.6);swirlHalo(0,0,340,t<ph?1:1-eo(prog(t,ph,ph+1.8)),9,150);X.restore();

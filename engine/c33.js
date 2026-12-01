@@ -4,7 +4,7 @@ S.q0=(t,d)=>{garage(t);const s=230,x=-300,y=1600;carD(x,y,s,{col:'#2a2f3a',t});
  const px=lerp(160,620,(Math.sin(t*1.6)+1)/2);polisherTool(px,y-1.1*s+10,.9,t);personD(Math.min(1000,px+330),1700,.75,{t,face:-1,arm:-1.2});
  X.save();X.translate(x,y);X.scale(s,s);carBodyPath();X.restore();X.save();X.clip();X.save();X.translate(px,y-1.0*s);X.scale(1,.5);swirlHalo(0,0,160,1,4,60);X.restore();X.restore();
  const q=popA(t,d*.5);if(q>.02){X.save();X.translate(540,700);X.scale(q,q);circ(0,0,64);X.fillStyle=P.acc;X.fill();txt('?',0,6,84,P.ink,'center',900);X.restore();}};
-S.q1=(t,d)=>{studio(t);X.save();X.translate(-260,1640);carD(0,0,230,{col:'#2a2f3a',t});X.restore();X.fillStyle='#3d4650';rr(140,900,800,24,8);X.fill();
+S.q1=(t,d)=>{studio(t);X.fillStyle='#8a94a0';X.fillRect(180,900,14,60);X.fillRect(886,900,14,60);X.save();X.translate(-260,1640);carD(0,0,230,{col:'#2a2f3a',t});X.restore();X.fillStyle='#3d4650';rr(140,900,800,24,8);X.fill();
  const it=[[260,'CEARĂ','#ffcc66',MARK.ceara??.3],[540,'ȘAMPON','#2fe3cf',MARK.sampon??d*.55],[820,'POLISH','#e5484d',d*.75]];
  it.forEach(([bx,n,c,at],i)=>{polishBottle(bx,900,.9,n,c);if(i<2)popCross(bx+60,680,30,at,t);else popCheck(bx+60,680,30,at,t);});
  popLabel('POLISHUL NU E CEARĂ ȘI NICI ȘAMPON',W/2,1060,.2,34,'#1e2a38',P.white,t);};
@@ -31,13 +31,13 @@ S.q6=(t,d)=>{if(carIntro(t,'#2a2f3a',(tt)=>parkingLot(tt,1100)))return;bgGrad('#
  const p=popA(t,MARK.foi??d*.65);if(p>.02){X.save();X.translate(0,0);X.globalAlpha=cl(p);paperSheet(160,760,760,90);txt('O FOAIE DE HÂRTIE',540,805,30,'#333','center',900);X.fillStyle='rgba(205,232,255,.9)';X.fillRect(160,900,380,45);txt('LACUL ≈ JUMĂTATE',740,922,28,'#cde8ff','left',900);X.restore();}
  popLabel('FIECARE POLISH IA DIN LAC',W/2,580,.2,40,P.red,P.white,t);};
 S.q7=(t,d)=>{const G=1180;dayStreet(t,G);X.save();X.translate(40,1640);carD(0,0,210,{col:'#2a2f3a',t});X.restore();
- X.save();X.translate(540,850);X.fillStyle='#1e2a38';rr(-420,-150,840,300,30);X.fill();const yrs=['AN 1','AN 2','AN 3','AN 4'];yrs.forEach((s,i)=>{txt(s,-315+i*210,-90,28,'#dfe6ec','center',900);const on=i==0||i==3;if(on&&t>(MARK.rar??.3)+i*.3)polishBottle(-315+i*210,60,.5);else{X.fillStyle='#2c3845';circ(-315+i*210,30,40);X.fill();}});X.restore();
+ X.fillStyle='#59636e';X.fillRect(170,1000,24,180);X.fillRect(886,1000,24,180);X.save();X.translate(540,850);X.fillStyle='#1e2a38';rr(-420,-150,840,300,30);X.fill();const yrs=['AN 1','AN 2','AN 3','AN 4'];yrs.forEach((s,i)=>{txt(s,-315+i*210,-90,28,'#dfe6ec','center',900);const on=i==0||i==3;if(on&&t>(MARK.rar??.3)+i*.3)polishBottle(-315+i*210,60,.5);else{X.fillStyle='#2c3845';circ(-315+i*210,30,40);X.fill();}});X.restore();
  popLabel('RAR',W/2,580,MARK.rar??.3,54,'#e5484d',P.white,t);popLabel('DOAR CÂND AI ZGÂRIETURI',W/2,1120,MARK.zgarieturi??d*.5,36,P.acc,P.ink,t);};
 S.q8=(t,d)=>{garage(t);const s=230,x=-300,y=1600;carD(x,y,s,{col:'#2a2f3a',t});
  const pass=eo(prog(t,MARK.ceara8??.3,d*.7));const px=lerp(150,800,pass);applicatorPad(px,y-1.0*s,.8);
  X.save();X.translate(x,y);X.scale(s,s);carBodyPath();X.restore();X.save();X.clip();X.fillStyle='rgba(255,255,255,.12)';X.fillRect(SL,y-1.5*s,px-SL,1.2*s);X.restore();
  personD(Math.min(1010,px+260),1700,.72,{t,face:-1,arm:-1.0});
- const sh=popA(t,MARK.protectie??d*.4);if(sh>.02){X.save();X.translate(880,780);X.scale(sh*.6,sh*.6);shield(0,0,1);X.restore();}
+ 
  popLabel('DUPĂ POLISH: CEARĂ',W/2,600,MARK.ceara8??.3,42,'#ffcc66',P.ink,t);popLabel('POLISHUL NU PROTEJEAZĂ',W/2,1700,MARK.protejeaza??d*.7,40,P.red,P.white,t);};
 window.NEXT_LABEL='URMĂREȘTE-NE';
 window.NEXT_ICON=(t)=>{txt('MAI MULTE CLIPURI',0,5,44,'#fff','center',900);};

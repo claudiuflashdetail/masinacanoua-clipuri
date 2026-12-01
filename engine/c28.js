@@ -22,13 +22,13 @@ S.m5=(t,d)=>{parkNight(t,1000);snowfall(t,30,3,.5);const z=zin(t,0,d*.4,2.6);
  popLabel('COVORAȘE UDE',W/2,1680,.2,46,'#3fb8e6',P.ink,t);};
 S.m6=(t,d)=>{garage(t);const sw=eo(prog(t,.2,d*.45)),dry=eo(prog(t,MARK.usuca??d*.55,d*.95));
  X.save();X.translate(-40,260);X.scale(.78,.78);cabinCut(t,{fdirt:0,wet:0});X.restore();
- X.save();X.translate(260,700);const fs=popA(t,.1);if(fs>.02){X.scale(fs,fs);cabinFilter(lerp(-260,0,sw),0,.6,1,-.3);cabinFilter(lerp(300,180,sw),0,.6,0,0);if(sw>.95)check(300,-90,32);}X.restore();
+ personD(560,1700,.62,{t,face:-1,arm:-1.3,hold:(hx,hy)=>cabinFilter(hx,hy+20,.25,0,0)});cabinFilter(lerp(380,700,sw),lerp(1240,1650,sw),.25,1,lerp(0,.6,sw));if(sw>.95)check(700,1560,26);
  X.save();X.translate(930,1460);X.rotate(-.12);matWet(-90,-260,170,250,1-dry,t);X.restore();X.save();X.translate(1010,1470);X.rotate(.1);matWet(-60,-250,140,240,1-dry,t);X.restore();
  popLabel('SCHIMBI FILTRUL',W/2,560,MARK.schimba??.1,42,P.acc,P.ink,t);popLabel('USUCI BINE COVORAȘELE',W/2,1680,MARK.usuca??d*.55,40,P.acc,P.ink,t);popCheck(960,1250,36,d*.85,t);};
 S.m7=(t,d)=>{daySky(1000);X.fillStyle='#8a929c';X.fillRect(SL,1000,SWD,SB-1000);X.fillStyle='rgba(255,255,255,.6)';for(let i=0;i<8;i++){const x=((i*260+t*500)%2200+2200)%2200-400;X.fillRect(x,1540,140,12);}
  const off=t>(MARK.opreste??d*.3);const dryF=eo(prog(t,MARK.usuce??d*.8,d));
  X.save();X.translate(0,60);cabinCut(t,{spin:1,evWet:1-dryF});ventFlow(t,'rgba(230,235,240,A)',8);X.restore();
- X.save();X.translate(540,700);X.scale(.75,.75);climatePanel(0,0,1,{ac:!off,defrost:false,recirc:false,temp:.5});X.restore();if(off){X.save();X.globalAlpha=cl(popA(t,MARK.opreste??d*.3));cross(390,620,30);X.restore();}
+ X.save();X.strokeStyle=P.acc;X.lineWidth=5;X.setLineDash([12,10]);X.beginPath();X.moveTo(540,790);X.lineTo(470,1200);X.stroke();X.setLineDash([]);X.restore();X.save();X.translate(540,700);X.scale(.75,.75);climatePanel(0,0,1,{ac:!off,defrost:false,recirc:false,temp:.5});X.restore();if(off){X.save();X.globalAlpha=cl(popA(t,MARK.opreste??d*.3));cross(390,620,30);X.restore();}
  const fo=popA(t,MARK.vent7??d*.55);if(fo>.02){label('VENTILATOR PORNIT',W/2,880,32,cl(fo),P.grn,P.ink);}
  popLabel('CU CÂTEVA MINUTE ÎNAINTE SĂ AJUNGI',W/2,540,.1,34,'#1e2a38',P.white,t);popLabel('PIESA SE USUCĂ',W/2,1690,MARK.usuce??d*.8,40,P.acc,P.ink,t);};
 S.m8=(t,d)=>{garage(t);X.save();X.translate(150,200);X.scale(.82,.82);cabinCut(t,{mold:1-eo(prog(t,d*.4,d)),evWet:.5});X.restore();

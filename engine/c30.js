@@ -40,7 +40,7 @@ S.u5=(t,d)=>{ // top view of the car: towel laid on the hood, pulled toward you
 S.u6=(t,d)=>{const G=1160;parkingLot(t,G);X.save();X.translate(-200,1600);carD(0,0,220,{col:'#1f4d3a',t});X.restore();const fall=eo(prog(t,.1,d*.35));
  personD(780,1720,.78,{t,face:-1,arm:lerp(-1.1,.2,fall)});
  X.save();X.translate(lerp(690,600,fall),lerp(1340,1690,fall));X.rotate(fall*.5);plushTowel(0,0,.55,0);if(fall>.95){gritStones(-110,110,30,12,4,0,1,.8);}X.restore();
- const w=popA(t,MARK.speli??d*.65);if(w>.02){X.save();X.translate(880,820);X.scale(w,w);washer(0,0,.8,t);X.restore();}
+ 
  popLabel('CADE PE JOS?',W/2,560,.1,46,P.red,P.white,t);popLabel('NU-L FOLOSI PÂNĂ NU-L SPELI',W/2,1080,MARK.folosi??d*.4,36,'#1e2a38',P.white,t);};
 window.NEXT_LABEL='URMEAZĂ';
 window.NEXT_ICON=(t)=>{X.save();X.translate(-210,10);beads(-80,-50,160,100,9,t,3,1.1);X.restore();txt('CEARA DE LA SPĂLĂTORIE',90,5,38,'#fff','center',900);};

@@ -4,8 +4,8 @@ S.a0=(t,d)=>{const G=1160;washLot(t,G);spottedCar(40,1620,210,t,eo(prog(t,0,d*.6
  personD(1000,1700,.75,{t,face:-1,arm:.1});
  const m=popA(t,d*.4);if(m>0){X.save();X.translate(540,780);X.scale(m,m);magnifier(0,0,190,()=>{X.fillStyle='#1d2430';X.fillRect(-190,-190,380,380);spotRings(-170,-170,340,340,14,1,8,2);});X.restore();}};
 S.a1=(t,d)=>{washBay2(t);spottedCar(-200,1620,220,t,1);
- const a=popA(t,.1);if(a>.02){X.save();X.translate(820,820);X.scale(a,a);sprayBottle(0,0,1.1,'#2fe3cf','ȘAMPON',0);X.restore();foam(700,620,240,90,1,5);}
- popCross(950,640,44,.4,t);popLabel('NU E DE LA ȘAMPON',W/2,600,.2,44,P.red,P.white,t);};
+ personD(900,1720,.78,{t,face:-1,arm:-1.2,hold:(hx,hy)=>sprayBottle(hx,hy+20,.6,'#2fe3cf','ȘAMPON',0)});foam(120,1300,520,120,1,5);
+ popCross(800,1060,44,.4,t);popLabel('NU E DE LA ȘAMPON',W/2,600,.2,44,P.red,P.white,t);};
 S.a2=(t,d)=>{washBay2(t);X.save();X.translate(-160,1640);carD(0,0,210,{col:'#1d2430',t});X.restore();
  lance(960,1050,2.5,t,true);waterStream(900,1110,lerp(300,620,(Math.sin(t*2)+1)/2),1380,t,16);
  const m=popA(t,MARK.minerale??d*.3);if(m>.02){X.save();X.translate(540,780);X.scale(m,m);magnifier(0,0,200,()=>{X.fillStyle='rgba(120,190,235,.9)';X.fillRect(-200,-200,400,400);const R=rnd(3);for(let i=0;i<40;i++){X.fillStyle=i%2?'#f4f6f8':'#d6e3ee';circ(-190+R()*380,-190+((R()*380+t*60)%380),6+R()*5);X.fill();}});X.restore();X.save();X.globalAlpha=cl(m);X.strokeStyle=P.acc;X.lineWidth=4;X.setLineDash([12,10]);X.beginPath();X.moveTo(640,960);X.lineTo(760,1220);X.stroke();X.setLineDash([]);X.restore();}
