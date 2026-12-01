@@ -1,0 +1,61 @@
+// CLIP 26 — punctele portocalii (fier ruginit)
+S.p0=(t,d)=>{ // wide street: white car covered in orange dots, owner puzzled, magnifier pops
+ const G=1240;dayStreet(t,G);
+ speckledCar(80,1640,200,t,eo(prog(t,0,d*.6)));
+ personD(990,1700,.78,{t,face:-1,arm:.1});
+ const m=popA(t,d*.35);if(m>0){X.save();X.translate(560,820);X.scale(m,m);magnifier(0,0,190,()=>{X.fillStyle='#f1f3f5';X.fillRect(-190,-190,380,380);ironDots(-180,-180,360,360,70,4,1,2.4);});X.restore();}
+ const q=popA(t,d*.6);if(q>0){X.save();X.translate(880,1000);X.scale(q,q);circ(0,0,62);X.fillStyle=P.acc;X.fill();txt('?',0,6,84,P.ink,'center',900);X.restore();}
+};
+S.p1=(t,d)=>{ // macro: metal flakes land on white paint and rust over time
+ bgGrad('#0f1720','#18222e');X.save();X.translate(540,1040);magnifier(0,0,440,()=>{X.fillStyle='#eef1f4';X.fillRect(-440,-440,880,880);
+  const R=rnd(21);const rust=eo(prog(t,d*.45,d*.95));for(let i=0;i<26;i++){const tx=-380+R()*760,ty=-380+R()*760,land=prog(t,i*.06,i*.06+.5);const y=lerp(-520,ty,eo(land));const col=rust>0&&land>=1?lerpCol('#8d949c','#c0582c',rust):'#8d949c';metalFlake(tx,y,14+R()*10,R()*6,col);if(land>=1&&rust>.3){X.fillStyle=`rgba(200,110,50,${.35*rust})`;circ(tx+4,ty+8,22);X.fill();}}});X.restore();
+ popLabel('BUCĂȚELE DE FIER',W/2,520,MARK.fier??d*.25,46,'#5d646c',P.white,t);
+ popLabel('AU RUGINIT',W/2,1640,MARK.ruginit??d*.7,48,P.rust2,P.white,t);
+};
+S.p2=(t,d)=>{ // brake close-up throwing metal dust
+ bgGrad('#141a22','#0b0f14');X.fillStyle='#1b2028';X.fillRect(SL,1500,SWD,SB-1500);
+ X.save();X.translate(60,1700);X.scale(.45,.45);carD(0,0,200,{col:'#f1f3f5',t,spin:1});X.restore();dustCloud(120,1640,90,t,'rgba(120,110,100,',3);
+ brakeClose(420,1000,300,t,eo(prog(t,MARK.franezi??d*.2,d*.6)));
+ const a=popA(t,MARK.placute??d*.35);if(a>0){X.save();X.globalAlpha=cl(a);arrow(840,660,700,860,P.acc,10);X.restore();label('PLĂCUȚE + DISC',820,600,36,cl(a),'#1e2a38',P.white,P.acc);}
+ popLabel('PRAF DE METAL ÎN AER',W/2,1640,MARK.praf??d*.7,44,P.rust2,P.white,t);
+};
+S.p3=(t,d)=>{ // railway + construction site
+ const G=1180;railScene(t,G);crane(880,G-10,620,t);dustCloud(860,G-40,140,t);dustCloud(300,G+120,160,t,'rgba(140,100,70,',9);
+ popLabel('CALEA FERATĂ',300,1560,MARK.ferata??d*.3,40,'#7a3d2a',P.white,t);
+ popLabel('ȘANTIERE',800,1660,MARK.santiere??d*.6,40,'#c9a227',P.ink,t);
+};
+S.p4=(t,d)=>{ // white vs dark car: dots everywhere, only visible on white
+ const G=1160;dayStreet(t,G);
+ X.save();X.translate(0,1100);X.scale(.6,.6);speckledCar(0,0,200,t,1);X.restore();
+ X.save();X.translate(500,1100);X.scale(.6,.6);carD(0,0,200,{col:'#2b2f36',t});X.restore();
+ popLabel('SE VĂD UȘOR',270,1180,MARK.vad??d*.2,36,P.rust2,P.white,t);
+ const m=popA(t,MARK.toate??d*.55);if(m>0){X.save();X.translate(800,1420);X.scale(m,m);magnifier(0,0,170,()=>{X.fillStyle='#2b2f36';X.fillRect(-170,-170,340,340);ironDots(-160,-160,320,320,50,6,.9,2.2);});X.restore();}
+ popLabel('LE AU TOATE MAȘINILE',W/2,1680,MARK.toate??d*.55,40,P.acc,P.ink,t);
+};
+S.p5=(t,d)=>{if(carIntro(t,'#eef1f4'))return; // cross-section: particles embedded in clear coat, shampoo mitt passes, they stay
+ bgGrad('#101820','#19232f');const tops=paintSection(SL,1200,SWD,{col:'#eef1f4'});
+ const R=rnd(14);for(let i=0;i<12;i++){const x=SL+120+i*((SWD-240)/11)+R()*20;X.save();X.translate(x,tops[0]+18);metalFlake(0,0,22,R()*3,'#c0582c');X.restore();}
+ const mx=lerp(-200,1200,prog(t,d*.1,d*.7));mitt(mx,tops[0]-90,1,0,'#2fe3cf');foam(mx-120,tops[0]-140,240,60,1,4);
+ popLabel('ȘAMPONUL NU LE SCOATE',W/2,620,MARK.sampon??.1,44,P.red,P.white,t);popCross(W/2,800,50,MARK.sampon??.3,t);
+ popLabel('ÎNFIPTE ÎN LAC',W/2,1660,MARK.infipte??d*.45,44,P.acc,P.ink,t);
+};
+S.p6=(t,d)=>{ // person sprays iron remover on clean white car, waits, purple bleeding appears
+ const G=1080;dayStreet(t,G);
+ const s=230,x=-380,y=1640;carD(x,y,s,{col:'#f1f3f5',t});
+ X.save();X.translate(x,y);X.scale(s,s);carBodyPath();X.restore();X.save();X.clip();ironDots(SL,y-1.3*s,SWD,1.0*s,260,12,1-prog(t,MARK.mov??d*.65,d*.95)*.6,.6);
+ const pf=eo(prog(t,MARK.mov??d*.65,d*.98));purpleBleed(SL+40,y-1.25*s,900,.95*s,pf,t);X.restore();
+ const spr=t>=(MARK.pulverizezi??d*.2)&&t<(MARK.astepti??d*.45);
+ personD(960,1720,.8,{t,face:-1,arm:-1.25,hold:(hx,hy)=>{sprayBottle(hx,hy+20,.7,'#9b59d0','FIER',0);}});
+ if(spr)sprayCone(700,1270,3.3,t,360,'rgba(200,170,240,',40);
+ popLabel('SOLUȚIE CARE DIZOLVĂ FIERUL',W/2,560,MARK.solutie??.1,40,'#9b59d0',P.white,t);
+ const c=popA(t,MARK.astepti??d*.45);if(c>0){X.save();X.translate(170,860);X.scale(c*.9,c*.9);clockRing2(0,0,80,prog(t,MARK.astepti??d*.45,MARK.mov??d*.65),P.acc);txt('MIN',0,4,30,'#fff','center',900);X.restore();}
+ popLabel('MOV = FIER',W/2,1700,MARK.mov??d*.65,46,'#7d2fb0',P.white,t);
+};
+S.p7=(t,d)=>{ // rinse in wash bay: purple washes off, clean white panel
+ washBay2(t);const s=230,x=-380,y=1640;carD(x,y,s,{col:'#f1f3f5',t});
+ const rf=eo(prog(t,0,d*.85));X.save();X.translate(x,y);X.scale(s,s);carBodyPath();X.restore();X.save();X.clip();purpleBleed(SL+40,y-1.25*s,900,.95*s,1-rf,t);X.restore();
+ lance(900,1180,3.0,t,true);waterStream(860,1200,lerp(300,700,(Math.sin(t*3)+1)/2),1450,t,18);
+ popLabel('CLĂTEȘTI BINE',W/2,600,.1,48,P.acc,P.ink,t);popCheck(W/2,780,46,d*.75,t);
+};
+window.NEXT_LABEL='URMEAZĂ';
+window.NEXT_ICON=(t)=>{X.save();X.translate(-210,10);X.scale(.28,.28);headlightClose(0,0,1,{yel:.9,haze:.6});X.restore();txt('FARURI ÎNGĂLBENITE',90,5,40,'#fff','center',900);};
