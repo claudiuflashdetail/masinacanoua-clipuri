@@ -68,3 +68,7 @@ Se uită la `engine/scenes/*.js` ca referință de stil: fundal închis albastru
    21:00 ≈ jumătate din 18:00; 08:00 slab. Weekend ≈ jumătate din volum, același tipar.
    Studiile externe se contrazic (Sprout vs Buffer 2026) -> după 2–4 săptămâni ajustăm pe datele contului nostru.
    Regulă: nicio alegere (ore, frecvență, formate) fără sursă scrisă aici.
+
+15. Context în fiecare cadru: piesa despre care vorbim (far, filtru, lac etc.) apare mereu pe mașină sau în mașină.
+   Zoom-ul pornește din mașina întreagă. Fără obiecte plutind singure pe fundal gol (feedback clip 27, 1.12.2026).
+   Secțiunile prin lac sunt ok doar după un cadru care arată de unde e luată secțiunea.
