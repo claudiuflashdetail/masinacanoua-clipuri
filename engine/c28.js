@@ -1,12 +1,12 @@
 // CLIP 28 v2 — mirosul din mașină, pe mașina în secțiune
 const GREEN='rgba(140,170,60,A)',PINK='rgba(255,140,190,A)',BLUE='rgba(150,210,255,A)';
 function zin(t,a,b,z1){return lerp(1,z1,eio(prog(t,a,b)));}
-S.m0=(t,d)=>{const G=1500;dayStreet(t,1000);cabinCut(t,{});ventFlow(t,GREEN,10);stink(600,1010,t,'rgba(140,170,60,',3,.45);
+S.m0=(t,d)=>{daySky(1000);X.fillStyle='#8a929c';X.fillRect(SL,1000,SWD,SB-1000);X.fillStyle='rgba(255,255,255,.6)';for(let i=0;i<8;i++){const x=((i*260+t*500)%2200+2200)%2200-400;X.fillRect(x,1560,140,12);}cabinCut(t,{spin:1});ventFlow(t,GREEN,10);stink(600,1010,t,'rgba(140,170,60,',3,.45);
  const q=popA(t,d*.45);if(q>.02){X.save();X.translate(860,640);X.scale(q,q);circ(0,0,64);X.fillStyle=P.acc;X.fill();txt('?',0,6,84,P.ink,'center',900);X.restore();}};
-S.m1=(t,d)=>{dayStreet(t,1000);const z=zin(t,0,d*.35,2.4);zoomOn(lerp(560,500,z/2.4),lerp(1000,1110,z/2.4),z,()=>{cabinCut(t,{});ventFreshener(472,1172,.14,t);ventFlow(t,GREEN,10);
+S.m1=(t,d)=>{parkingLot(t,1000);const z=zin(t,0,d*.35,2.4);zoomOn(lerp(560,500,z/2.4),lerp(1000,1110,z/2.4),z,()=>{cabinCut(t,{});ventFreshener(472,1172,.14,t);ventFlow(t,GREEN,10);
   for(let i=0;i<6;i++){const ph=(t*.6+i/6)%1;X.fillStyle=`rgba(255,140,190,${.35*(1-ph)})`;circ(lerp(475,580,ph),lerp(1150,1050,ph),10+ph*22);X.fill();}});
  popLabel('ODORIZANTUL',W/2,560,.2,44,'#ff7aa8',P.ink,t);popLabel('NU SCOATE MIROSUL',W/2,1500,MARK.scoate??d*.4,40,P.red,P.white,t);popLabel('DOAR ÎL ACOPERĂ',W/2,1680,MARK.acopera??d*.7,42,'#ff7aa8',P.ink,t);};
-S.m2=(t,d)=>{dayStreet(t,1000);const z=zin(t,MARK.piesa??d*.4,(MARK.piesa??d*.4)+1.4,3.2);const wet=eo(prog(t,MARK.apa??d*.75,d));
+S.m2=(t,d)=>{gasStation(t,1000);const z=zin(t,MARK.piesa??d*.4,(MARK.piesa??d*.4)+1.4,3.2);const wet=eo(prog(t,MARK.apa??d*.75,d));
  zoomOn(lerp(560,405,(z-1)/2.2),lerp(1000,1235,(z-1)/2.2),z,()=>{cabinCut(t,{evWet:wet});ventFlow(t,BLUE,8);if(wet>.3){for(let i=0;i<4;i++){const ph=(t*1.2+i/4)%1;X.fillStyle='rgba(150,210,250,.9)';circ(370+i*8,lerp(1262,1288,ph),2.2);X.fill();}}});
  popLabel('AERUL CONDIȚIONAT',W/2,560,MARK.aerul??.2,44,'#3fb8e6',P.ink,t);popLabel('PIESĂ DIN SPATELE BORDULUI',W/2,1500,MARK.piesa??d*.4,36,'#1e2a38',P.white,t);popLabel('SE STRÂNGE APĂ',W/2,1680,MARK.apa??d*.75,42,P.acc,P.ink,t);};
 S.m3=(t,d)=>{dayStreet(t,1000);const mold=eo(prog(t,MARK.mucegai??d*.35,d*.8));const late=t>(MARK.vent3??d*.7);
@@ -17,10 +17,10 @@ S.m4=(t,d)=>{dayStreet(t,1000);const dirt=eo(prog(t,MARK.praf??d*.6,d*.85));cons
  zoomOn(lerp(560,380,(z-1)/1.6),lerp(1000,1170,(z-1)/1.6),z,()=>{cabinCut(t,{fdirt:dirt});cowlFlow(t,8);});
  const out=popA(t,MARK.praf??d*.6);if(out>.02){X.save();X.translate(800,1180);X.scale(out,out);cabinFilter(0,0,.75,dirt,-.1);X.restore();X.save();X.globalAlpha=cl(out);X.strokeStyle=P.acc;X.lineWidth=4;X.setLineDash([12,10]);X.beginPath();X.moveTo(540,1000);X.lineTo(700,1110);X.stroke();X.setLineDash([]);X.restore();if(t>(MARK.miroasa??d*.85))stink(800,1100,t,'rgba(140,170,60,',3,.6);}
  popLabel('FILTRUL DE HABITACLU',W/2,560,MARK.filtrul??.1,44,P.acc,P.ink,t);popLabel('PE AICI INTRĂ AERUL',W/2,720,MARK.intra??d*.3,32,'#1e2a38',P.white,t);popLabel('PRAF + UMEZEALĂ',W/2,1680,MARK.praf??d*.6,42,'#6a5a3a',P.white,t);};
-S.m5=(t,d)=>{dayStreet(t,1000);snowfall(t,30,3,.5);const z=zin(t,0,d*.4,2.6);
+S.m5=(t,d)=>{parkNight(t,1000);snowfall(t,30,3,.5);const z=zin(t,0,d*.4,2.6);
  zoomOn(lerp(560,500,(z-1)/1.6),lerp(1000,1320,(z-1)/1.6),z,()=>{cabinCut(t,{wet:1});for(let i=0;i<5;i++){const ph=(t*1.2+i/5)%1;X.fillStyle='rgba(170,215,245,.9)';circ(440+i*20,lerp(1330,1362,ph),3);X.fill();}stink(480,1340,t,'rgba(140,170,60,',3,.25);});
  popLabel('COVORAȘE UDE',W/2,1680,.2,46,'#3fb8e6',P.ink,t);};
-S.m6=(t,d)=>{dayStreet(t,1000);sunBig(900,560,60,t);const sw=eo(prog(t,.2,d*.45)),dry=eo(prog(t,MARK.usuca??d*.55,d*.95));
+S.m6=(t,d)=>{garage(t);const sw=eo(prog(t,.2,d*.45)),dry=eo(prog(t,MARK.usuca??d*.55,d*.95));
  X.save();X.translate(-40,260);X.scale(.78,.78);cabinCut(t,{fdirt:0,wet:0});X.restore();
  X.save();X.translate(260,700);const fs=popA(t,.1);if(fs>.02){X.scale(fs,fs);cabinFilter(lerp(-260,0,sw),0,.6,1,-.3);cabinFilter(lerp(300,180,sw),0,.6,0,0);if(sw>.95)check(300,-90,32);}X.restore();
  X.save();X.translate(930,1460);X.rotate(-.12);matWet(-90,-260,170,250,1-dry,t);X.restore();X.save();X.translate(1010,1470);X.rotate(.1);matWet(-60,-250,140,240,1-dry,t);X.restore();

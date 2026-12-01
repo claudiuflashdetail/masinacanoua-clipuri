@@ -1,23 +1,26 @@
 // CLIP 26 — punctele portocalii (fier ruginit)
-S.p0=(t,d)=>{ // wide street: white car covered in orange dots, owner puzzled, magnifier pops
- const G=1240;dayStreet(t,G);
+S.p0=(t,d)=>{ // supermarket parking: white car covered in orange dots, owner puzzled
+ const G=1240;parkingLot(t,G);
  speckledCar(80,1640,200,t,eo(prog(t,0,d*.6)));
  personD(990,1700,.78,{t,face:-1,arm:.1});
  const m=popA(t,d*.35);if(m>0){X.save();X.translate(560,820);X.scale(m,m);magnifier(0,0,190,()=>{X.fillStyle='#f1f3f5';X.fillRect(-190,-190,380,380);ironDots(-180,-180,360,360,70,4,1,2.4);});X.restore();}
  const q=popA(t,d*.6);if(q>0){X.save();X.translate(880,1000);X.scale(q,q);circ(0,0,62);X.fillStyle=P.acc;X.fill();txt('?',0,6,84,P.ink,'center',900);X.restore();}
 };
-S.p1=(t,d)=>{ // macro: metal flakes land on white paint and rust over time
- bgGrad('#0f1720','#18222e');X.save();X.translate(540,1040);magnifier(0,0,440,()=>{X.fillStyle='#eef1f4';X.fillRect(-440,-440,880,880);
-  const R=rnd(21);const rust=eo(prog(t,d*.45,d*.95));for(let i=0;i<26;i++){const tx=-380+R()*760,ty=-380+R()*760,land=prog(t,i*.06,i*.06+.5);const y=lerp(-520,ty,eo(land));const col=rust>0&&land>=1?lerpCol('#8d949c','#c0582c',rust):'#8d949c';metalFlake(tx,y,14+R()*10,R()*6,col);if(land>=1&&rust>.3){X.fillStyle=`rgba(200,110,50,${.35*rust})`;circ(tx+4,ty+8,22);X.fill();}}});X.restore();
- popLabel('BUCĂȚELE DE FIER',W/2,520,MARK.fier??d*.25,46,'#5d646c',P.white,t);
- popLabel('AU RUGINIT',W/2,1640,MARK.ruginit??d*.7,48,P.rust2,P.white,t);
+S.p1=(t,d)=>{ // zoom into the white door in the parking lot; flakes land and rust
+ parkingLot(t,1240);X.save();X.translate(-140,1700);X.scale(1.25,1.25);carD(0,0,200,{col:'#f1f3f5',t});X.restore();
+ X.save();X.translate(540,880);magnifier(0,0,330,()=>{X.fillStyle='#eef1f4';X.fillRect(-330,-330,660,660);
+  const R=rnd(21);const rust=eo(prog(t,d*.45,d*.95));for(let i=0;i<22;i++){const tx=-280+R()*560,ty=-280+R()*560,land=prog(t,i*.06,i*.06+.5);const y=lerp(-420,ty,eo(land));const col=rust>0&&land>=1?lerpCol('#8d949c','#c0582c',rust):'#8d949c';metalFlake(tx,y,13+R()*9,R()*6,col);if(land>=1&&rust>.3){X.fillStyle=`rgba(200,110,50,${.35*rust})`;circ(tx+4,ty+8,20);X.fill();}}});X.restore();
+ X.save();X.strokeStyle=P.acc;X.lineWidth=5;X.setLineDash([12,10]);X.beginPath();X.moveTo(540,1210);X.lineTo(560,1420);X.stroke();X.setLineDash([]);X.restore();
+ popLabel('BUCĂȚELE DE FIER',W/2,500,MARK.fier??d*.25,44,'#5d646c',P.white,t);
+ popLabel('AU RUGINIT',W/2,1690,MARK.ruginit??d*.7,48,P.rust2,P.white,t);
 };
-S.p2=(t,d)=>{ // brake close-up throwing metal dust
- bgGrad('#141a22','#0b0f14');X.fillStyle='#1b2028';X.fillRect(SL,1500,SWD,SB-1500);
- X.save();X.translate(60,1700);X.scale(.45,.45);carD(0,0,200,{col:'#f1f3f5',t,spin:1});X.restore();dustCloud(120,1640,90,t,'rgba(120,110,100,',3);
- brakeClose(420,1000,300,t,eo(prog(t,MARK.franezi??d*.2,d*.6)));
- const a=popA(t,MARK.placute??d*.35);if(a>0){X.save();X.globalAlpha=cl(a);arrow(840,660,700,860,P.acc,10);X.restore();label('PLĂCUȚE + DISC',820,600,36,cl(a),'#1e2a38',P.white,P.acc);}
- popLabel('PRAF DE METAL ÎN AER',W/2,1640,MARK.praf??d*.7,44,P.rust2,P.white,t);
+S.p2=(t,d)=>{ // on the road: x-ray of the front wheel, brake throwing metal dust onto the car
+ const G=1100;daySky(G);X.fillStyle='#8a929c';X.fillRect(SL,G,SWD,SB-G);X.fillStyle='rgba(255,255,255,.6)';for(let i=0;i<8;i++){const x=((i*260+t*600)%2200+2200)%2200-400;X.fillRect(x,G+420,140,12);}
+ X.save();X.translate(-760,1640);X.scale(1.9,1.9);carD(0,0,200,{col:'#f1f3f5',t,spin:1});X.restore();
+ const wx=-760+3.78*380,wy=1640-0.33*380;X.save();circ(wx,wy,150);X.clip();X.fillStyle='#0d1117';X.fillRect(wx-160,wy-160,320,320);brakeClose(wx,wy,120,t,eo(prog(t,MARK.franezi??d*.2,d*.6)));X.restore();X.strokeStyle=P.acc;X.lineWidth=6;X.setLineDash([12,8]);circ(wx,wy,150);X.stroke();X.setLineDash([]);
+ const R=rnd(31);for(let i=0;i<60;i++){const ph=(t*.9+R())%1;X.globalAlpha=(1-ph)*.9;metalFlake(lerp(wx-60,wx-700,ph)+R()*60,lerp(wy-40,wy-260,ph)+R()*80,4+R()*4,R()*6+t*3,i%3?'#7d848c':'#c0582c');}X.globalAlpha=1;
+ popLabel('PLĂCUȚE + DISC',W/2,560,MARK.placute??d*.35,40,'#1e2a38',P.white,t);
+ popLabel('PRAF DE METAL PE MAȘINĂ',W/2,1700,MARK.praf??d*.7,42,P.rust2,P.white,t);
 };
 S.p3=(t,d)=>{ // railway + construction site
  const G=1180;railScene(t,G);crane(880,G-10,620,t);dustCloud(860,G-40,140,t);dustCloud(300,G+120,160,t,'rgba(140,100,70,',9);
@@ -32,15 +35,15 @@ S.p4=(t,d)=>{ // white vs dark car: dots everywhere, only visible on white
  const m=popA(t,MARK.toate??d*.55);if(m>0){X.save();X.translate(800,1420);X.scale(m,m);magnifier(0,0,170,()=>{X.fillStyle='#2b2f36';X.fillRect(-170,-170,340,340);ironDots(-160,-160,320,320,50,6,.9,2.2);});X.restore();}
  popLabel('LE AU TOATE MAȘINILE',W/2,1680,MARK.toate??d*.55,40,P.acc,P.ink,t);
 };
-S.p5=(t,d)=>{if(carIntro(t,'#eef1f4'))return; // cross-section: particles embedded in clear coat, shampoo mitt passes, they stay
+S.p5=(t,d)=>{if(carIntro(t,'#eef1f4',(tt)=>parkingLot(tt,1100)))return; // cross-section: particles embedded in clear coat, shampoo mitt passes, they stay
  bgGrad('#101820','#19232f');const tops=paintSection(SL,1200,SWD,{col:'#eef1f4'});
  const R=rnd(14);for(let i=0;i<12;i++){const x=SL+120+i*((SWD-240)/11)+R()*20;X.save();X.translate(x,tops[0]+18);metalFlake(0,0,22,R()*3,'#c0582c');X.restore();}
  const mx=lerp(-200,1200,prog(t,d*.1,d*.7));mitt(mx,tops[0]-90,1,0,'#2fe3cf');foam(mx-120,tops[0]-140,240,60,1,4);
  popLabel('ȘAMPONUL NU LE SCOATE',W/2,620,MARK.sampon??.1,44,P.red,P.white,t);popCross(W/2,800,50,MARK.sampon??.3,t);
  popLabel('ÎNFIPTE ÎN LAC',W/2,1660,MARK.infipte??d*.45,44,P.acc,P.ink,t);
 };
-S.p6=(t,d)=>{ // person sprays iron remover on clean white car, waits, purple bleeding appears
- const G=1080;dayStreet(t,G);
+S.p6=(t,d)=>{ // in the self-service bay: spray iron remover on the washed car
+ const G=1080;washBay2(t);
  const s=230,x=-380,y=1640;carD(x,y,s,{col:'#f1f3f5',t});
  X.save();X.translate(x,y);X.scale(s,s);carBodyPath();X.restore();X.save();X.clip();ironDots(SL,y-1.3*s,SWD,1.0*s,260,12,1-prog(t,MARK.mov??d*.65,d*.95)*.6,.6);
  const pf=eo(prog(t,MARK.mov??d*.65,d*.98));purpleBleed(SL+40,y-1.25*s,900,.95*s,pf,t);X.restore();

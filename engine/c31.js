@@ -1,8 +1,8 @@
 // CLIP 31 — ceara de la spălătorie
-S.w0=(t,d)=>{washBay2(t);const s=220,x=-260,y=1600;carD(x,y,s,{col:'#8a1f2b',t});beads(SL+60,y-1.35*s,880,.9*s,40,t,4,.9,eo(prog(t,0,d*.6)));
+S.w0=(t,d)=>{washLot(t,1150);const s=220,x=-260,y=1600;carD(x,y,s,{col:'#8a1f2b',t});beads(SL+60,y-1.35*s,880,.9*s,40,t,4,.9,eo(prog(t,0,d*.6)));
  selfServiceBoard(880,960,.55,3,t);
  const q=popA(t,d*.5);if(q>0){X.save();X.translate(540,700);X.scale(q,q);circ(0,0,64);X.fillStyle=P.acc;X.fill();txt('?',0,6,84,P.ink,'center',900);X.restore();}};
-S.w1=(t,d)=>{if(carIntro(t,'#8a1f2b'))return;bgGrad('#101820','#19232f');const tops=paintSection(SL,1250,SWD,{col:'#8a1f2b'});waxLayer(SL,tops[0],SWD,40,eo(prog(t,0,d*.25)));txt('CEARĂ',SR-90,tops[0]-20,26,'#3a2a00','right',900);
+S.w1=(t,d)=>{if(carIntro(t,'#8a1f2b',(tt)=>parkingLot(tt,1100)))return;bgGrad('#101820','#19232f');const tops=paintSection(SL,1250,SWD,{col:'#8a1f2b'});waxLayer(SL,tops[0],SWD,40,eo(prog(t,0,d*.25)));txt('CEARĂ',SR-90,tops[0]-20,26,'#3a2a00','right',900);
  const ap=MARK.apa??d*.35,mu=MARK.murdarie??d*.55,so=MARK.soare??d*.75;
  if(t>ap){for(let i=0;i<6;i++){const ph=(t*1.2+i/6)%1;const x=170+i*60;const y=ph<.5?lerp(600,tops[0]-46,ph*2):lerp(tops[0]-46,800,(ph-.5)*2);X.fillStyle='rgba(150,210,250,.95)';X.beginPath();X.ellipse(x+(ph>.5?(ph-.5)*120:0),y,12,16,0,0,7);X.fill();}}
  if(t>mu){for(let i=0;i<5;i++){const ph=(t*1.0+i/5)%1;const x=500+i*50;const y=ph<.5?lerp(620,tops[0]-50,ph*2):lerp(tops[0]-50,820,(ph-.5)*2);stone(x+(ph>.5?(ph-.5)*100:0),y,12,t+i,'#6e5a40');}}
@@ -18,7 +18,7 @@ S.w3=(t,d)=>{const G=1160;dayStreet(t,G);const s=240,x=-200,y=1640;carD(x,y,s,{c
  X.save();X.translate(x,y);X.scale(s,s);carBodyPath();X.restore();X.save();X.clip();beads(SL,y-1.45*s,SWD,1.1*s,70,t,6,1.3);const R=rnd(5);for(let i=0;i<14;i++){const ph=(t*.7+R())%1;beads(SL+R()*SWD,lerp(y-1.3*s,y-.3*s,ph),14,14,1,t,i,1.5);}X.restore();
  const m=popA(t,MARK.picaturi??.3);if(m>.02){X.save();X.translate(560,820);X.scale(m,m);magnifier(0,0,180,()=>{X.fillStyle='#8a1f2b';X.fillRect(-180,-180,360,360);beads(-170,-170,340,340,14,t,3,2.6);});X.restore();}
  popLabel('APA FACE PICĂTURI',W/2,560,MARK.picaturi??.2,44,'#3fb8e6',P.ink,t);popLabel('SE MURDĂREȘTE MAI GREU',W/2,1700,MARK.greu??d*.6,40,P.grn,P.ink,t);};
-S.w4=(t,d)=>{if(carIntro(t,'#8a1f2b'))return;bgGrad('#101820','#19232f');const tops=paintSection(SL,1320,SWD,{col:'#8a1f2b'});const f=eo(prog(t,.3,d*.85));
+S.w4=(t,d)=>{if(carIntro(t,'#8a1f2b',(tt)=>{dayStreet(tt,1100);rainLines(tt);}))return;bgGrad('#101820','#19232f');const tops=paintSection(SL,1320,SWD,{col:'#8a1f2b'});const f=eo(prog(t,.3,d*.85));
  X.save();X.beginPath();X.rect(SL,0,SWD,H);X.clip();const R=rnd(9);for(let x=SL;x<SR;x+=24){if(R()<f*.9)continue;X.fillStyle='rgba(255,205,90,.85)';X.fillRect(x,tops[0]-16,24,16);}X.restore();
  X.save();X.translate(540,880);X.scale(1.7,1.7);weekStrip(-180,-60,4,Math.min(4,1+Math.floor(f*4)),'SĂPTĂMÂNI');X.restore();
  popLabel('CÂTEVA SĂPTĂMÂNI',W/2,600,MARK.saptamani??.3,44,'#ffcc66',P.ink,t);

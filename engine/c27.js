@@ -5,7 +5,7 @@ function hlOverlay(x,y,sc,o={}){const yel=o.yel||0,hz=o.haze||0,uv=o.uv||0;X.sav
  if(uv>0){X.fillStyle=`rgba(80,200,255,${.35*uv})`;X.fillRect(-90,-30,180,60);X.fillStyle=`rgba(255,255,255,${.7*uv})`;rr(-70,-20,70,10,5);X.fill();}
  X.restore();if(o.sparkle){X.fillStyle='#fff';X.save();X.translate(60,-30);X.rotate(o.t||0);X.beginPath();for(let k=0;k<8;k++){const r=k%2?6:22,a=k/8*6.28;X.lineTo(Math.cos(a)*r,Math.sin(a)*r);}X.fill();X.restore();}X.restore();}
 function frontCar(cx,cy,sc,o={}){carFrontD(cx,cy,sc,{col:o.col||'#5b6b7c',lights:o.lights});[-1,1].forEach(sd=>{const k=sd<0?(o.L||{}):(o.R||o.L||{});hlOverlay(cx+sd*320*sc,cy-210*sc,sc,{...k,t:o.t});});}
-S.f0=(t,d)=>{const G=1180;dayStreet(t,G);const k=eio(prog(t,d*.35,d*.85));
+S.f0=(t,d)=>{const G=1180;gasStation(t,G);const k=eio(prog(t,d*.35,d*.85));
  zoomOn(540,lerp(1000,1560-210*.95,k),lerp(1,1.45,k),()=>{frontCar(540,1560,.95,{L:{yel:.95,haze:.8},R:{yel:0,uv:.6,sparkle:1},t});});
  popLabel('ÎNGĂLBENIT',250,700,d*.15,40,'#c9a227',P.ink,t);popLabel('CA NOU',830,700,d*.3,40,P.acc,P.ink,t);};
 S.f1=(t,d)=>{const G=1120;dayStreet(t,G);frontCar(540,1600,1.15,{L:{yel:.7,haze:.5},R:{yel:.7,haze:.5},t});
@@ -31,7 +31,7 @@ S.f4=(t,d)=>{const G=1100;nightRoad(t,G);
  const hx=-120+4.55*170,hy=1520-.72*170;glow(hx,hy,60,'rgba(255,230,150,A)',.7);headBeam(hx,hy,360,70,.35+.05*Math.sin(t*3));
  const m=popA(t,d*.25);if(m>.02){X.save();X.translate(840,760);X.scale(m,m);magnifier(0,0,170,()=>{X.fillStyle='#2a333d';X.fillRect(-170,-170,340,340);X.save();X.scale(1.3,1.3);X.fillStyle='#202733';rr(-95,-34,190,68,26);X.fill();X.fillStyle='#fff3c4';rr(-86,-26,172,52,22);X.fill();hlOverlay(0,0,1,{yel:.95,haze:.9});X.restore();});X.restore();X.save();X.globalAlpha=cl(m);X.strokeStyle=P.acc;X.lineWidth=5;X.setLineDash([12,10]);X.beginPath();X.moveTo(hx,hy);X.lineTo(740,880);X.stroke();X.setLineDash([]);X.restore();}
  popLabel('LUMINEAZĂ MAI SLAB',W/2,560,.15,44,P.red,P.white,t);popLabel('VEZI MAI PROST NOAPTEA',W/2,1700,MARK.noaptea??d*.6,40,'#1e2a38',P.white,t);};
-S.f5=(t,d)=>{const G=1000;dayStreet(t,G);const p1=MARK.neprotejat??d*.45,p2=MARK.luni??d*.75;
+S.f5=(t,d)=>{const G=1000;garage(t);const p1=MARK.neprotejat??d*.45,p2=MARK.luni??d*.75;
  const clean=eo(prog(t,.1,p1)),back=eo(prog(t,p2-.4,d*.95));const yel=t<p2-.4?.95*(1-clean):.95*back;
  zoomOn(540-320,1600-210,1.9,()=>{frontCar(540,1600,1,{L:{yel,haze:yel*.85},R:{yel:.95,haze:.85},t});});
  if(t<p1){const hx=lerp(330,760,(Math.sin(t*5)+1)/2);hand(hx,1080,1.1,-.3);X.fillStyle='#f2f2ee';X.beginPath();X.ellipse(hx-20,1010,60,26,0,0,7);X.fill();}
@@ -45,7 +45,7 @@ S.f6=(t,d)=>{garage(t);const m1=MARK.slefuiesti??d*.1,m2=MARK.lustruiesti??d*.38
  else if(t<m3){polisherTool(lerp(400,680,(Math.sin(t*2.5)+1)/2),1140,1.1,t);}
  else{sprayBottle(880,640,.8,'#3fb8e6','UV',-.7);sprayCone(820,700,2.2,t,360,'rgba(120,210,255,',40);}
  [[m1,'1. ȘLEFUIEȘTI UȘOR'],[m2,'2. LUSTRUIEȘTI'],[m3,'3. STRAT NOU DE PROTECȚIE UV']].forEach(([at,s],i)=>{const a=popA(t,at);if(a<=.02)return;label(s,W/2,1420+i*105,36,cl(a),i==2?'#3fb8e6':'#1e2a38',i==2?P.ink:P.white,P.acc);});};
-S.f7=(t,d)=>{const G=1120;dayStreet(t,G);sunBig(540,480,70,t);const f=eo(prog(t,.2,d*.9));
+S.f7=(t,d)=>{const G=1120;parkingLot(t,G);sunBig(540,480,70,t);const f=eo(prog(t,.2,d*.9));
  frontCar(290,1540,.5,{L:{uv:1},R:{uv:1},t});frontCar(800,1540,.5,{L:{yel:.95*f,haze:.85*f},R:{yel:.95*f,haze:.85*f},t});
  label('CU STRAT UV',290,1620,30,1,'#3fb8e6',P.ink);label('FĂRĂ STRAT UV',800,1620,30,1,'#1e2a38',P.white);
  popCheck(420,1380,40,d*.5,t);popCross(930,1380,40,d*.5,t);
