@@ -62,3 +62,9 @@ Se uită la `engine/scenes/*.js` ca referință de stil: fundal închis albastru
 
 12. Publicul nostru sunt oameni care NU știu să-și îngrijească mașina. Niciun termen tehnic fără explicație în aceeași frază: lac = „stratul transparent de deasupra vopselei”, polish = „o pastă fină care șlefuiește puțin lacul”, lance = „pistolul cu jet”, praguri = „partea de jos, de sub uși”, recirculare = „butonul cu săgeata în cerc”. Hook-ul pornește de la problema omului („Cum speli mașina fără s-o zgârii?”), nu de la numele metodei („metoda cu două găleți”). Etichetele de pe ecran urmează aceeași regulă.
 13. Provocarea (rage bait) vine din hook și din unghi („greșești dacă…”), niciodată din informații exagerate sau false.
+
+14. Ore de postare: 10:00, 12:00, 16:00, 18:00 (Europe/Bucharest), 4 clipuri/zi.
+   Sursa: Metricool getBestTimeToPostByNetwork (TikTok + Instagram, 1.12.2026): vârfuri la 10, 12, 18; 16–17 bun;
+   21:00 ≈ jumătate din 18:00; 08:00 slab. Weekend ≈ jumătate din volum, același tipar.
+   Studiile externe se contrazic (Sprout vs Buffer 2026) -> după 2–4 săptămâni ajustăm pe datele contului nostru.
+   Regulă: nicio alegere (ore, frecvență, formate) fără sursă scrisă aici.
