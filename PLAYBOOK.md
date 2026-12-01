@@ -42,3 +42,23 @@ Se uită la `engine/scenes/*.js` ca referință de stil: fundal închis albastru
 - Facebook: REEL.
 - YouTube: short, titlu = hook + ` #shorts`, public, madeForKids false, AUTOS_VEHICLES, `isAiGeneratedContent: false` (animație — exceptată de YouTube; așa a cerut Claudiu).
 - Ore (Europe/Bucharest): 08:40, 12:40, 17:40, 21:10 — se ajustează după date (getBestTimeToPostByNetwork).
+
+
+## PROMPT DE REGIE — se aplică la FIECARE scenă (cerința lui Claudiu: maximum de ilustrație, de fiecare dată)
+Înainte de a scrie cod pentru o scenă, scrie-ți în minte fișa ei și verifică fiecare punct:
+1. **Locul real** în care se întâmplă acțiunea din propoziție (spălatul = self-wash / spălătorie automată; ruginirea = prag/pasaj roată la stradă; ștergătoare = parbriz dimineața în parcare; yala = ușa șoferului; lichid = sub capotă / autostradă). Niciodată un loc „oarecare” sau nepotrivit.
+2. **Cine face ce:** un personaj sau un obiect face acțiunea din propoziție, vizibil, în mișcare (nu stă).
+3. **Tipul de cadru:** larg / mediu / prim-plan / macro cu lupă / de sus / din interior (POV) / secțiune. Nu repeta tipul de cadru din scena anterioară; în clipurile pe teme apropiate (parbriz, ștergătoare, lichid) cadrele trebuie să fie complet diferite.
+4. **Decor complet pe 3 planuri:** fundal (cer + clădiri/brazi/felinare), plan mediu (mașini, obiecte), prim-plan (zăpadă, picături, particule). Lumină: felinare cu halou, faruri, reflexii.
+5. **Detaliu maxim:** folosește fx2 (carD, openFrontDoor, personD, apartmentBlock, pineTree, streetLamp, snowGround, tunnelWash, washBay2, garage, magnifier, bigCarDetail) și adaugă detalii specifice subiectului desenate special.
+6. **Mișcare continuă:** cameră (zoom/pan lent), particule, obiectul principal animat pe cuvântul-cheie (MARK).
+7. **Mecanismul explicat vizual** (lupă / secțiune / molecule / săgeți) când propoziția explică un „de ce”.
+8. Verificare: contact sheet + cadre la fiecare secundă; nimic suprapus, nimic static, nimic simplu; audit safe zone 0.
+
+9. **Interzis în orice cadru:** spălătorii automate cu perii și peria de spumă din self-wash (zgârie vopseaua — o pagină de detailing nu le arată/recomandă). Spălarea se arată doar cu lance de presiune, spumă (snow foam) sau mănușă + 2 găleți.
+10. **Verificare factuală obligatorie, cu sursă, pentru FIECARE recomandare** (mai ales cele de siguranță): caută manualul producătorului / surse oficiale înainte de voce. Exemplu de greșeală prinsă de Claudiu: „covoraș de cauciuc peste cel textil” — producătorii interzic suprapunerea covorașelor (blochează pedalele). Corect: înlocuiești covorașul, unul singur, prins în clipsuri.
+
+11. Niciun clip nu pleacă spre aprobare pe motorul vechi (omuleți din bețe, fundaluri plate). Înainte de trimitere, fiecare clip trece prin checklist-ul PROMPT DE REGIE: om detaliat (personD), scenă bogată cu acțiune în fiecare cadru, cadre diferite de celelalte clipuri. Dacă un clip existent nu respectă asta, se reface înainte să fie trimis.
+
+12. Publicul nostru sunt oameni care NU știu să-și îngrijească mașina. Niciun termen tehnic fără explicație în aceeași frază: lac = „stratul transparent de deasupra vopselei”, polish = „o pastă fină care șlefuiește puțin lacul”, lance = „pistolul cu jet”, praguri = „partea de jos, de sub uși”, recirculare = „butonul cu săgeata în cerc”. Hook-ul pornește de la problema omului („Cum speli mașina fără s-o zgârii?”), nu de la numele metodei („metoda cu două găleți”). Etichetele de pe ecran urmează aceeași regulă.
+13. Provocarea (rage bait) vine din hook și din unghi („greșești dacă…”), niciodată din informații exagerate sau false.

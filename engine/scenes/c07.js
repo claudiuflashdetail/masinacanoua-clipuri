@@ -10,18 +10,19 @@ S.sz0=(t,d)=>{washBay2(t,{icicles:eo(prog(t,0,d))});
  snowfall(t,30,3,.5);
  const a=popA(t,d*.6);if(a>0){X.save();X.translate(820,760);X.scale(a,a);circ(0,0,80);X.fillStyle=P.acc;X.fill();txt('?',0,6,110,P.ink,'center',900);X.restore();}
 };
-S.sz1=(t,d)=>{washBay2(t);const s=215,x0=40,y0=1660;car(x0,y0,s,{});
- const R=rnd(4);for(let i=0;i<40;i++){X.fillStyle='rgba(150,210,240,.85)';circ(x0+s*(.3+R()*4),y0-s*(.4+R()*.9),5+R()*5);X.fill();}
- const pts=[[x0+2.0*s,y0-.7*s,MARK.garniturile??d*.3,'GARNITURI',0,170],[x0+1.7*s,y0-.86*s,MARK.yale??d*.55,'YALE',-40,-180],[x0+3.12*s,y0-1.02*s,MARK.oglinzilor??d*.8,'OGLINZI',60,-160]];
- pts.forEach(([x,y,at,n,dx,dy])=>{const a=popA(t,at);if(a<=0)return;X.save();X.translate(x,y);X.scale(a,a);X.lineWidth=8;X.strokeStyle=P.acc;circ(0,0,55);X.stroke();X.restore();label(n,x+dx,y+dy,38,1,P.acc,P.ink);drops(x,y+20,3,t,40,70,5);});
- popLabel('UNDE NU AJUNGE PROSOPUL',W/2,640,MARK.prosopul??.3,40,'#24384c',P.white,t);
+S.sz1=(t,d)=>{washBay2(t);
+ bigCarDetail(540,1250,620,2.2,-0.75,{});
+ const R=rnd(4);for(let i=0;i<50;i++){X.fillStyle='rgba(150,210,240,.85)';circ(R()*1080,900+R()*700,5+R()*6);X.fill();}
+ const pts=[[540+(2.04-2.2)*620,1250,MARK.garniturile??d*.3,'GARNITURI',-160,260],[540+(2.66-2.2)*620,1250+(-0.86+0.75)*620,MARK.yale??d*.55,'YALE',0,-200],[540+(3.25-2.2)*620,1250+(-1.0+0.75)*620,MARK.oglinzilor??d*.8,'OGLINZI',-80,-200]];
+ pts.forEach(([x,y,at,n,dx,dy])=>{const a=popA(t,at);if(a<=0)return;X.save();X.translate(x,y);X.scale(a,a);X.lineWidth=10;X.strokeStyle=P.acc;circ(0,0,70);X.stroke();X.restore();label(n,Math.max(220,Math.min(800,x+dx)),y+dy,40,1,P.acc,P.ink);drops(x,y+30,4,t,50,90,5);});
+ popLabel('UNDE NU AJUNGE PROSOPUL',W/2,600,MARK.prosopul??.3,42,'#24384c',P.white,t);
 };
-S.sz2=(t,d)=>{bgGrad('#1b2a3d','#101823');snowfall(t,40,6,.5);const f=eo(prog(t,0,d*.7));
- doorClose(W/2,1100,1,{ice:f});
- const R=rnd(5);for(let i=0;i<22;i++){const s=R()*4;let px,py;if(s<1){px=200+R()*680;py=700;}else if(s<2){px=200+R()*680;py=1500;}else if(s<3){px=198;py=700+R()*800;}else{px=882;py=700+R()*800;}
-  X.fillStyle=`rgba(${lerp(120,235,f)},${lerp(190,246,f)},${lerp(235,252,f)},.95)`;X.beginPath();X.ellipse(px,py,10+4*f,13,0,0,7);X.fill();}
- thermo(900,620,lerp(.5,.1,f),f>.5?'#6bb8ff':P.red);
- popLabel('ÎNGHEAȚĂ',W/2,1620,MARK.ingheata??d*.6,56,'#2f5d8a',P.white,t);
+S.sz2=(t,d)=>{nightSky(1400);snowGround(1500);bigFlakes(t,40,6);const f=eo(prog(t,0,d*.7));
+ bigCarDetail(540,1150,1300,2.04,-0.7,{});
+ // door seam with drops turning to ice
+ const R=rnd(5);for(let i=0;i<14;i++){const y=700+i*60;X.fillStyle=`rgba(${lerp(120,235,f)},${lerp(190,246,f)},${lerp(235,252,f)},.95)`;X.beginPath();X.ellipse(540+(R()-.5)*10,y,12+6*f,16,0,0,7);X.fill();if(f>.5){X.strokeStyle='rgba(255,255,255,.9)';X.lineWidth=3;X.beginPath();X.moveTo(530,y);X.lineTo(550,y+10);X.stroke();}}
+ thermo(880,760,lerp(.5,.1,f),f>.5?'#6bb8ff':P.red);
+ popLabel('ÎNGHEAȚĂ',W/2,1600,MARK.ingheata??d*.6,60,'#2f5d8a',P.white,t);
 };
 S.sz3=(t,d)=>{bgGrad('#1b2a3d','#101823');snowfall(t,30,7,.4);ground(1660);
  car(40,1660,215,{});const pull=prog(t,MARK.tragi??d*.45,d);const sh=Math.sin(t*30)*6*cl(pull*3);
@@ -32,17 +33,19 @@ S.sz3=(t,d)=>{bgGrad('#1b2a3d','#101823');snowfall(t,30,7,.4);ground(1660);
  popLabel('LIPITĂ DE GHEAȚĂ',W/2,560,MARK.lipeste??.3,46,'#2f5d8a',P.white,t);
  popLabel('SE RUPE GARNITURA',W/2,1710,MARK.rupe??d*.8,44,P.red,P.white,t);
 };
-S.sz4=(t,d)=>{bgGrad('#1b2a3d','#101823');snowfall(t,30,8,.4);ground(1660);
- car(40,1660,215,{});person(470,1720,.9,{t,flip:true,arm:-1.3,breath:true});
- magnifier(540,860,270,()=>{X.fillStyle='#2c5280';X.fillRect(200,560,700,700);lockKey(540,900,1.2,{ice:1});
-  const k=eo(prog(t,MARK.cheia??d*.4,(MARK.cheia??d*.4)+.6));const bounce=Math.max(0,Math.sin(t*14))*12*k;X.save();X.translate(540,900-310+k*90-bounce);X.fillStyle='#c9ced4';rr(-14,0,28,200,6);X.fill();X.fillStyle='#2a3038';rr(-80,-180,160,180,40);X.fill();X.restore();});
- popCross(790,650,55,(MARK.intra??d*.75),t);popLabel('YALA ÎNGHEȚATĂ',W/2,1710,MARK.yala??.2,46,'#2f5d8a',P.white,t);
+S.sz4=(t,d)=>{nightSky(1400);snowGround(1500);bigFlakes(t,40,8);
+ bigCarDetail(540,1100,1100,1.72,-0.86,{});
+ X.fillStyle='rgba(214,236,247,.9)';X.beginPath();X.ellipse(440,1100,60,40,0,0,7);X.fill();X.fillStyle='#22282f';rr(432,1080,16,40,4);X.fill();
+ const k=eo(prog(t,MARK.cheia??d*.4,(MARK.cheia??d*.4)+.6));const bounce=Math.max(0,Math.sin(t*14))*14*k;
+ X.save();X.translate(440,lerp(600,840,k)-bounce);X.fillStyle='#c9ced4';rr(-12,0,24,220,6);X.fill();X.fillStyle='#2a3038';rr(-70,-160,140,160,40);X.fill();X.restore();
+ hand(440,lerp(480,720,k)-bounce,1.3,0);
+ popCross(700,700,55,(MARK.intra??d*.75),t);popLabel('YALA ÎNGHEȚATĂ',W/2,1600,MARK.yala??.2,48,'#2f5d8a',P.white,t);
 };
 S.sz5=(t,d)=>{bgGrad('#1b2a3d','#101823');snowfall(t,30,5,.4);
  const tr=prog(t,MARK.bloca??d*.5,d);const sh=tr>0?Math.sin(t*30)*4:0;
  X.save();X.translate(sh,0);car(-1332,1612,600,{});
  // ice crust on mirror
- X.fillStyle='rgba(214,236,247,.85)';X.beginPath();X.ellipse(540,1000,95,50,-.2,0,7);X.fill();X.strokeStyle='rgba(255,255,255,.9)';X.lineWidth=4;for(let i=0;i<6;i++){X.beginPath();X.moveTo(470+i*25,980);X.lineTo(490+i*25,1020);X.stroke();}
+ X.fillStyle='rgba(214,236,247,.85)';X.beginPath();X.ellipse(650,1005,110,48,-.2,0,7);X.fill();X.strokeStyle='rgba(255,255,255,.9)';X.lineWidth=4;for(let i=0;i<6;i++){X.beginPath();X.moveTo(580+i*25,985);X.lineTo(600+i*25,1025);X.stroke();}
  X.restore();
  if(tr>0){X.save();X.strokeStyle=P.red;X.lineWidth=10;X.beginPath();X.arc(540,1000,170,-2.6,-1.2);X.stroke();X.restore();arrow(620,850,700,905,P.red,10);popCross(800,800,55,MARK.bloca??d*.5,t);}
  popLabel('OGLINZI RABATABILE',W/2,640,MARK.oglinzile??.3,44,'#24384c',P.white,t);
@@ -55,14 +58,12 @@ S.sz6=(t,d)=>{washBay2(t);
  thermo(540,880,.65,P.red);
  popLabel('ACOPERITĂ',W/2,560,MARK.acoperita??d*.5,46,P.acc,P.ink,t);popLabel('ÎNCĂLZITĂ',W/2,1120,MARK.incalzita??d*.8,50,P.acc,P.ink,t);
 };
-S.sz7=(t,d)=>{washBay2(t);
- doorClose(W/2,1080,.95,{open:1});
+S.sz7=(t,d)=>{washBay2(t);X.save();X.translate(540,1450);X.scale(1.6,1.6);X.translate(-540,-1450);
+ carD(-380,1700,232,{});openFrontDoor(-380,1700,232,{});X.restore();
  const spots=[[MARK.garniturile7??d*.3,'GARNITURI'],[MARK.pragurile??d*.55,'PRAGURI'],[MARK.portbagajului??d*.8,'MARGINI PORTBAGAJ']];
- const cur=spots.filter(s=>t>s[0]).length-1;
- const path=[[540-340,1080-380],[540+330,1080+380],[540-330,1080+380]];
- const ph=(t*.6)%1;const x=lerp(220,860,(Math.sin(t*2.4)+1)/2),y=cur>=1?1460:lerp(720,1400,(Math.cos(t*1.2)+1)/2);
- towel(x,y,.8,Math.sin(t*3)*.2);hand(x+30,y+90,.9,0);
- if(cur>=0)label(spots[cur][1],W/2,600,44,1,P.acc,P.ink);
+ const cur=spots.filter(s=>t>s[0]).length-1;const x=lerp(260,760,(Math.sin(t*2.4)+1)/2),y=cur>=1?1540:lerp(1050,1400,(Math.cos(t*1.2)+1)/2);
+ towel(x,y,.9,Math.sin(t*3)*.2);hand(x+30,y+100,1,0);
+ if(cur>=0)label(spots[cur][1],W/2,640,46,1,P.acc,P.ink);
 };
 S.sz8=(t,d)=>{washBay2(t);const s=215,x0=40,y0=1660;car(x0,y0,s,{});
  const op=eo(prog(t,0,.8));X.save();X.translate(x0+2.0*s,y0-.98*s);X.fillStyle='#c5ccd4';X.beginPath();X.moveTo(0,0);X.lineTo(-220*op,-30*op);X.lineTo(-240*op,140);X.lineTo(0,140);X.closePath();X.fill();X.restore();

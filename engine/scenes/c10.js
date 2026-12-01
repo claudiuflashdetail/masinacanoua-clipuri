@@ -21,7 +21,10 @@ const yl1in=(t,d)=>{bgNight();const k=eo(prog(t,MARK.cheia??d*.6,(MARK.cheia??d*
  
  
 };
-S.yl1=(t,d)=>{carCloseL(t);magnifier(540,900,300,()=>{X.save();X.translate(540,900);X.scale(.6,.6);X.translate(-540,-1080);yl1in(t,d);X.restore();});popLabel('PIESE MICI',W/2,560,MARK.piese??d*.3,46,P.acc,P.ink,t);popLabel('SE MIȘCĂ',W/2,1290,MARK.misca??d*.55,46,'#24384c',P.white,t);};
+S.yl1=(t,d)=>{xray(t);const k=eo(prog(t,MARK.cheia??d*.6,(MARK.cheia??d*.6)+.8));
+ X.save();X.translate(W/2,1080);X.scale(1.5,1.5);X.translate(-W/2,-1080);pins(W/2,1080,1.0,false,k);X.restore();
+ X.save();X.translate(lerp(-200,60,k),1080);X.fillStyle='#2a3038';rr(-260,-90,200,180,50);X.fill();X.restore();
+ popLabel('PIESE MICI ÎN YALĂ',W/2,700,MARK.piese??d*.3,46,P.acc,P.ink,t);popLabel('SE MIȘCĂ CÂND BAGI CHEIA',W/2,1460,MARK.misca??d*.55,42,'#24384c',P.white,t);};
 const yl2in=(t,d)=>{bgNight();const ice=t>(MARK.inghetat??d*.4);
  pins(W/2,1050,1.15,ice,0);
  if(!ice){drops(W/2-150,780,6,t,300,180,4);}
@@ -44,7 +47,14 @@ const yl4in=(t,d)=>{bgNight();const br=prog(t,MARK.rupe??d*.3,(MARK.rupe??d*.3)+
  if(br>0){X.fillStyle='#c9ced4';rr(W/2-22,1160,44,110,6);X.fill();}
  
 };
-S.yl4=(t,d)=>{carCloseL(t);magnifier(540,900,300,()=>{X.save();X.translate(540,900);X.scale(.6,.6);X.translate(-540,-1080);yl4in(t,d);X.restore();});popLabel('CHEIA SE RUPE ÎN YALĂ',W/2,560,MARK.rupe??d*.3,44,P.red,P.white,t);};
+S.yl4=(t,d)=>{nightSky(1400);snowGround(1500);bigFlakes(t,30,3);bigCarDetail(540,1100,1100,1.72,-0.86,{});
+ const br=prog(t,MARK.rupe??d*.3,(MARK.rupe??d*.3)+.5);const kx=440,ky=1100;
+ X.fillStyle='rgba(214,236,247,.9)';X.beginPath();X.ellipse(kx,ky,60,40,0,0,7);X.fill();
+ X.fillStyle='#c9d1d8';rr(kx-12,ky-140,24,140,6);X.fill();
+ X.save();X.translate(kx+br*160,ky-140-br*260);X.rotate(br*2.4);X.fillStyle='#c9d1d8';rr(-12,-120,24,120,6);X.fill();X.fillStyle='#2a3038';rr(-70,-280,140,160,40);X.fill();X.restore();
+ if(br>0&&br<.3){X.fillStyle='rgba(255,255,255,.6)';X.fillRect(SL,ST,SWD,SHT);}
+ hand(kx+br*160,ky-300-br*260,1.3,br);
+ popLabel('CHEIA SE RUPE ÎN YALĂ',W/2,1580,MARK.rupe??d*.3,50,P.red,P.white,t);};
 const yl5in=(t,d)=>{bgGrad('#1b2a3d','#101823');
  lockKey(330,1100,1.3,{ice:1-eo(prog(t,d*.4,d))});
  sprayCan(800,1000,1.1,'#2f6fb5','YALE',-.6);if(t>d*.3)sprayMist(700,880,Math.PI*.85,t,260);

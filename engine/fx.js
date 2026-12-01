@@ -106,7 +106,7 @@ function roadScene(t,o={}){const sp=o.speed??1000,dawn=o.dawn??.3;
  // far hills
  X.fillStyle='#c9d4df';X.beginPath();X.moveTo(SL,1300);for(let x=SL;x<=SR+60;x+=60)X.lineTo(x,1210-Math.sin(x*.006+1)*60);X.lineTo(SR,1400);X.lineTo(SL,1400);X.fill();
  // trees scrolling (parallax)
- const off=(t*sp*.3)%260;for(let i=-2;i<9;i++){const x=i*260-off+80;X.fillStyle='#4b5a6b';X.fillRect(x-8,1180,16,140);X.fillStyle='#e8eef4';X.beginPath();X.moveTo(x,1000);X.lineTo(x-75,1200);X.lineTo(x+75,1200);X.fill();X.beginPath();X.moveTo(x,930);X.lineTo(x-55,1080);X.lineTo(x+55,1080);X.fill();}
+ const dist=t*sp*.3,off=dist%260,base=Math.floor(dist/260);for(let i=-2;i<9;i++){const x=i*260-off+80;const k=((i+base)%3+3)%3;if(typeof pineTree==='function')pineTree(x,1310,300+k*30,t);}
  // poles
  const po=(t*sp*.6)%700;for(let i=-1;i<4;i++){const x=i*700-po+300;X.fillStyle='#3d4650';X.fillRect(x,1040,12,260);X.fillRect(x-30,1040,70,10);}
  X.fillStyle=P.snow;X.fillRect(SL,1300,SWD,90);
