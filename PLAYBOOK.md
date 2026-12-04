@@ -72,3 +72,11 @@ Se uită la `engine/scenes/*.js` ca referință de stil: fundal închis albastru
 15. Context în fiecare cadru: piesa despre care vorbim (far, filtru, lac etc.) apare mereu pe mașină sau în mașină.
    Zoom-ul pornește din mașina întreagă. Fără obiecte plutind singure pe fundal gol (feedback clip 27, 1.12.2026).
    Secțiunile prin lac sunt ok doar după un cadru care arată de unde e luată secțiunea.
+
+## STIL 2D BOGAT — standardul de acum (aprobat de Claudiu pe testul clipului 29, 4.12.2026; 3D stilizat respins)
+Orice clip nou sau refăcut se randează cu `engine/rich2d.js` încărcat după scene (`engine/tools/rich/make.py NN render`):
+- cameră care respiră (împingere lentă + derivă laterală); pe scenele unde o etichetă ar ieși din zona sigură, camera se oprește automat (nocam.json) → audit 0;
+- luciu pe caroserie (reflexie de orizont + reflex care alunecă + muchie luminată), raze de lumină în spălătorie/garaj, soare/halou pe cer, particule în aer, gradare caldă sus / rece jos;
+- efecte sonore automate (`sfx.py`): jet, spumă, drum, vânt, polizor, picături, „whoosh” la tăieturi, „pop” la etichete, „ding”/„buzz” la bife/X-uri; volum 0.2 sub voce.
+- Pentru scenele noi: desenează-le direct în stilul din `engine/rich29.js` (apus/neon, raze, reflexii pe ud, spumă cu bule irizate, zoom de cameră până în mecanism, picătură cu refracție). Culori: mașina și decorul în tonuri diferite, nu totul închis.
+Refacere fără credite ElevenLabs: `extract.py` (audio + taieturi + OCR subtitrări din clipul vechi) → `align.py` (textul exact din `scripts.json`) → `refine.py` → `fixgaps.py` → `make.py NN render`.
