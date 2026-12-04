@@ -25,10 +25,15 @@ function kitchenSink(t,G){let g=X.createLinearGradient(0,ST,0,G);g.addColorStop(
  X.fillStyle='#8a6a4a';X.fillRect(SL,G,SWD,60);X.fillStyle='#b4bcc6';rr(200,G-20,680,70,20);X.fill();X.fillStyle='#7d8790';rr(230,G-5,620,40,16);X.fill();
  X.fillStyle='#c9d1da';rr(520,G-260,30,250,12);X.fill();rr(520,G-260,150,30,12);X.fill();X.fillStyle='#6c757d';X.fillRect(SL,G+60,SWD,SB-G-60);}
 // sectiune prin vopsea: straturi pe toata latimea
-function paintStack(y0,o={}){const w=SWD;X.fillStyle=o.base||'#5d6670';X.fillRect(SL,y0+150,w,SB-y0-150);X.fillStyle=o.paint||'#9a1c24';X.fillRect(SL,y0+40,w,110);
- X.fillStyle='rgba(200,230,255,.35)';X.fillRect(SL,y0,w,40);X.fillStyle='rgba(255,255,255,.5)';X.fillRect(SL,y0,w,4);
- txt('LAC',SL+60,y0+22,22,'#ffffff','left',900);txt('VOPSEA',SL+60,y0+100,22,'#ffd9db','left',900);}
+function paintStack(y0,o={}){const w=SWD;let g=X.createLinearGradient(0,y0+330,0,SB);g.addColorStop(0,'#8a939c');g.addColorStop(1,'#4b535b');X.fillStyle=g;X.fillRect(SL,y0+330,w,SB-y0-330);
+ g=X.createLinearGradient(0,y0+110,0,y0+330);g.addColorStop(0,lighten(o.paint||'#9a1c24',.12));g.addColorStop(1,lighten(o.paint||'#9a1c24',-.2));X.fillStyle=g;X.fillRect(SL,y0+110,w,220);
+ g=X.createLinearGradient(0,y0,0,y0+110);g.addColorStop(0,'rgba(220,240,255,.55)');g.addColorStop(1,'rgba(180,215,245,.3)');X.fillStyle=g;X.fillRect(SL,y0,w,110);X.fillStyle='rgba(255,255,255,.7)';X.fillRect(SL,y0,w,5);
+ txt('LAC (STRAT TRANSPARENT)',SL+50,y0+58,26,'#ffffff','left',900);txt('VOPSEA',SL+50,y0+220,28,'#ffffff','left',900);txt('TABLĂ',SL+50,y0+390,26,'#ffffff','left',900);}
 function grain(x,y,r,rot=0){X.save();X.translate(x,y);X.rotate(rot);X.fillStyle='#8a6d4c';X.beginPath();X.moveTo(-r,0);X.lineTo(-r*.3,-r);X.lineTo(r,-r*.4);X.lineTo(r*.6,r*.5);X.lineTo(-r*.4,r*.7);X.closePath();X.fill();X.fillStyle='rgba(255,255,255,.25)';X.beginPath();X.moveTo(-r*.3,-r);X.lineTo(r,-r*.4);X.lineTo(0,-r*.2);X.closePath();X.fill();X.restore();}
 function stamp(s,x,y,at,t,col=P.red,size=56){const a=popA(t,at);if(a<=0)return;X.save();X.translate(x,y);X.rotate(-.08);X.scale(a,a);X.globalAlpha=cl(a);X.font=`900 ${size}px Montserrat`;const w=X.measureText(s).width+70;X.fillStyle='rgba(10,14,20,.5)';rr(-w/2,-size*.95,w,size*1.9,22);X.fill();X.strokeStyle=col;X.lineWidth=12;rr(-w/2,-size*.95,w,size*1.9,22);X.stroke();txt(s,0,4,size,col,'center',900);X.restore();}
 function lupa(x,y,r,tx,ty,at,t,draw){const m=popA(t,at);if(m<=0)return;lineTo2(x,y+r*m*.8,tx,ty,cl(m));X.save();X.translate(x,y);X.scale(m,m);magnifier(0,0,r,draw);X.restore();}
 function towelHand(x,y,sc,rot,col='#2fa8e3'){plushTowel(x,y,sc,rot,col);}
+// sectiune prin vopsea aratata intr-o lupa mare deasupra masinii (ca omul sa vada unde e)
+const LENS={cx:540,cy:820,r:330};
+function lensBegin(t,dec,y0){dec(t);X.save();X.beginPath();X.arc(LENS.cx,LENS.cy,LENS.r,0,7);X.clip();X.fillStyle='#1b2633';X.fillRect(LENS.cx-LENS.r,LENS.cy-LENS.r,LENS.r*2,LENS.r*2);X.translate(LENS.cx,LENS.cy);X.scale(.62,.62);X.translate(-540,-(y0+140));}
+function lensEnd(spot){X.restore();X.save();X.strokeStyle='rgba(255,255,255,.85)';X.lineWidth=5;X.setLineDash([14,10]);X.beginPath();X.moveTo(LENS.cx+LENS.r*.35,LENS.cy+LENS.r*.94);X.lineTo(spot[0],spot[1]);X.stroke();X.setLineDash([]);X.fillStyle=P.acc;circ(spot[0],spot[1],12);X.fill();X.strokeStyle='#e9eef3';X.lineWidth=16;circ(LENS.cx,LENS.cy,LENS.r);X.stroke();X.strokeStyle='rgba(0,0,0,.3)';X.lineWidth=4;circ(LENS.cx,LENS.cy,LENS.r+9);X.stroke();X.restore();}

@@ -24,7 +24,7 @@ function glossCar(x,y,s,t,o={}){const col=o.col||'#141a22';carD(x,y,s,{col,t});
  // muchia de sus luminata
  X.save();X.translate(x,y);X.scale(s,s);X.strokeStyle=o.rim||'rgba(255,200,150,.55)';X.lineWidth=3/s;X.beginPath();X.moveTo(.62,-1.02);X.quadraticCurveTo(1.0,-1.38,1.45,-1.45);X.lineTo(2.5,-1.44);X.quadraticCurveTo(2.85,-1.4,3.35,-.98);X.lineTo(4.35,-.88);X.stroke();X.restore();}
 // reflexia masinii in balta / pe beton ud
-function wetReflection(drawFn,yMirror,a=.28,blur=5){X.save();X.beginPath();X.rect(SL,yMirror,SWD,SB-yMirror);X.clip();X.translate(0,yMirror*2);X.scale(1,-1);X.globalAlpha=a;X.filter=`blur(${blur}px)`;drawFn();X.filter='none';X.restore();}
+function wetReflection(drawFn,yMirror,a=.28,blur=5){X.save();X.beginPath();X.rect(SL,yMirror,SWD,SB-yMirror);X.clip();X.translate(0,yMirror*2);X.scale(1,-1);X.globalAlpha=a;drawFn();X.restore();}
 function puddle(x,y,w,h,t,sky){X.save();X.beginPath();X.ellipse(x,y,w,h,0,0,7);X.clip();const g=X.createLinearGradient(0,y-h,0,y+h);g.addColorStop(0,sky[0]);g.addColorStop(1,sky[1]);X.fillStyle=g;X.fillRect(x-w,y-h,w*2,h*2);X.restore();}
 function ripple(x,y,t,period,seed){const ph=((t+seed)%period)/period;X.save();X.strokeStyle=`rgba(255,255,255,${.5*(1-ph)})`;X.lineWidth=3;X.beginPath();X.ellipse(x,y,10+ph*70,(10+ph*70)*.22,0,0,7);X.stroke();X.restore();}
 // picatura care cade din prag
@@ -49,7 +49,7 @@ function selfWashExterior(t,G){
 }
 // spuma bogata cu bule irizate
 function richFoam(x0,y0,w,h,t,amt,seed=3){if(amt<=0)return;const R=rnd(seed);X.save();
- for(let i=0;i<1100;i++){const px=x0+R()*w,py=y0+R()*h+t*6*R(),r=(5+R()*12)*amt;const g=X.createRadialGradient(px-r*.3,py-r*.35,r*.1,px,py,r);g.addColorStop(0,'rgba(255,255,255,.98)');g.addColorStop(.7,'rgba(232,240,248,.95)');g.addColorStop(1,'rgba(190,205,222,.9)');X.fillStyle=g;circ(px,py,r);X.fill();}
+ for(let i=0;i<Math.min(1100,Math.round(w*h/600));i++){const px=x0+R()*w,py=y0+R()*h+t*6*R(),r=(5+R()*12)*amt;const g=X.createRadialGradient(px-r*.3,py-r*.35,r*.1,px,py,r);g.addColorStop(0,'rgba(255,255,255,.98)');g.addColorStop(.7,'rgba(232,240,248,.95)');g.addColorStop(1,'rgba(190,205,222,.9)');X.fillStyle=g;circ(px,py,r);X.fill();}
  X.globalCompositeOperation='lighter';for(let i=0;i<40;i++){const px=x0+R()*w,py=y0+R()*h,r=4+R()*7,hue=(i*37+t*60)%360;X.strokeStyle=`hsla(${hue},90%,70%,.45)`;X.lineWidth=2;circ(px,py,r);X.stroke();X.fillStyle='rgba(255,255,255,.8)';circ(px-r*.35,py-r*.35,2);X.fill();}
  X.restore();}
 // boxa self-service, interior, mai bogata
