@@ -80,3 +80,8 @@ Orice clip nou sau refăcut se randează cu `engine/rich2d.js` încărcat după 
 - efecte sonore automate (`sfx.py`): jet, spumă, drum, vânt, polizor, picături, „whoosh” la tăieturi, „pop” la etichete, „ding”/„buzz” la bife/X-uri; volum 0.2 sub voce.
 - Pentru scenele noi: desenează-le direct în stilul din `engine/rich29.js` (apus/neon, raze, reflexii pe ud, spumă cu bule irizate, zoom de cameră până în mecanism, picătură cu refracție). Culori: mașina și decorul în tonuri diferite, nu totul închis.
 Refacere fără credite ElevenLabs: `extract.py` (audio + taieturi + OCR subtitrări din clipul vechi) → `align.py` (textul exact din `scripts.json`) → `refine.py` → `fixgaps.py` → `make.py NN render`.
+
+### Lecția din 4.12.2026
+Un clip „refăcut” nu înseamnă doar strat nou peste scenele vechi: fiecare scenă veche se verifică după tabelul de decoruri și se redesenează dacă e în locul greșit (spălat în fața blocului/casei, protecție ceramică într-o cameră albă etc.). Clipurile 20, 23, 29, 30, 32, 33 au fost redesenate integral din cauza asta.
+- Secțiunile prin vopsea se arată într-o lupă mare deasupra mașinii, cu linie spre locul de pe mașină (`lensBegin`/`lensEnd` din `richkit.js`), nu pe ecran gol.
+- Mașina are culoare care se desparte de decor (roșu/albastru/verde/argintiu), nu negru pe fundal închis.

@@ -33,6 +33,6 @@ S.a7=(t,d)=>{const G=1300,p1=MARK.demineralizata??3.2;
  stamp('FĂRĂ CALCIU, FĂRĂ MAGNEZIU',W/2,900,p1+2.8,t,P.acc,34);popLabel('NU LASĂ PETE',W/2,1660,MARK.pete??7.5,44,P.white,P.ink,t);popCheck(W/2+220,1660,30,(MARK.pete??7.5)+.3,t);};
 // a8 — petele proaspete pleaca cu apa si laveta moale, la umbra langa boxa
 S.a8=(t,d)=>{const G=1300;cam(360,1470,2.3,()=>{bayInterior(t,G);bayCar(-120,1630,210,t,{col:'#1f5fbf',spots:1,n:60});
-  const k=eo(prog(t,.5,d-.3));bodyClip(-120,1630,210);X.fillStyle='#1f5fbf';X.fillRect(80,1300,560*k,320);X.restore();
+  const k=eo(prog(t,.5,d-.3));X.save();X.beginPath();X.rect(-200,1200,280+560*k,500);X.clip();glossCar(-120,1630,210,t,{col:'#1f5fbf',env:KIT.env,rim:KIT.rim});X.restore();
   microfiber(80+560*k,1460,.55,Math.sin(t*6)*.15,'#2fe3cf');for(let i=0;i<5;i++){X.fillStyle='rgba(200,235,255,.8)';circ(60+560*k+i*14,1420+((t*80+i*30)%120),4);X.fill();}});
  popLabel('APĂ + LAVETĂ MOALE',W/2,560,MARK.apa??1.6,40,P.white,P.ink,t);popCheck(W/2+270,560,28,(MARK.apa??1.6)+.4,t);};
